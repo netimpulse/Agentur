@@ -1,0 +1,83 @@
+{% doc %}
+  Single client logo inside the logo list block. Falls back to a
+  wordmark-style text label when no image is set.
+{% enddoc %}
+
+{%- liquid
+  assign logo_alt = block.settings.image.alt | default: block.settings.label | escape
+-%}
+
+<div class="logo-item" role="listitem" {{ block.shopify_attributes }}>
+  {%- if block.settings.link != blank -%}
+    <a class="logo-item__link" href="{{ block.settings.link }}" target="_blank" rel="noopener">
+      {%- if block.settings.image != blank -%}
+        {{ block.settings.image | image_url: width: 360 | image_tag: alt: logo_alt, loading: 'lazy', widths: '180, 360', class: 'logo-item__image' }}
+      {%- else -%}
+        <span class="logo-item__label">{{ block.settings.label }}</span>
+      {%- endif -%}
+    </a>
+  {%- else -%}
+    {%- if block.settings.image != blank -%}
+      {{ block.settings.image | image_url: width: 360 | image_tag: alt: logo_alt, loading: 'lazy', widths: '180, 360', class: 'logo-item__image' }}
+    {%- else -%}
+      <span class="logo-item__label">{{ block.settings.label }}</span>
+    {%- endif -%}
+  {%- endif -%}
+</div>
+
+{% stylesheet %}
+  .logo-item {
+    flex: none;
+    display: flex;
+    align-items: center;
+  }
+
+  .logo-item__link {
+    display: flex;
+    align-items: center;
+    text-decoration: none;
+    color: inherit;
+  }
+
+  .logo-item__image {
+    height: var(--logo-height, 3.6rem);
+    width: auto;
+    max-width: 18rem;
+    object-fit: contain;
+  }
+
+  .logo-item__label {
+    font-family: var(--font-display--family);
+    font-weight: var(--font-display--weight);
+    font-size: calc(var(--logo-height, 3.6rem) * 0.7);
+    text-transform: var(--heading-transform);
+    letter-spacing: var(--heading-letter-spacing);
+    white-space: nowrap;
+    opacity: 0.7;
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "t:blocks.logo",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "t:labels.logo"
+    },
+    {
+      "type": "text",
+      "id": "label",
+      "label": "t:labels.logo_label",
+      "info": "t:info.logo_label",
+      "default": "Logo"
+    },
+    {
+      "type": "url",
+      "id": "link",
+      "label": "t:labels.link"
+    }
+  ]
+}
+{% endschema %}

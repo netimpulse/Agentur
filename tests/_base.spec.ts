@@ -44,8 +44,14 @@ test.describe("QA Block-Page – Generische Visual-Checks", () => {
   });
 
   test("keine offensichtlich kaputten Bilder", async ({ page }) => {
-    await page.goto(withTheme(QA.paths.qaBlock));
+    await page.goto(withTheme(QA.paths.qaBlock), { waitUntil: "networkidle" });
     const broken = await page.evaluate(() => {
       const imgs = Array.from(document.querySelectorAll("img"));
       return imgs
-        .filter((img
+        .filter((img) => img.hasAttribute("src") && img.getAttribute("src") !== "")
+        .filter((img) => img.complete && img.naturalWidth === 0)
+        .map((img) => img.getAttribute("src"));
+    });
+    expect(broken, `Kaputte Bilder: ${broken.join(", ")}`).toEqual([]);
+  });
+});

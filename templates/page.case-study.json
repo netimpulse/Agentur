@@ -1,0 +1,142 @@
+{
+  "sections": {
+    "main": {
+      "type": "case-study-page",
+      "blocks": {
+        "intro": {
+          "type": "hero",
+          "settings": {
+            "layout": "statement",
+            "full_height": false,
+            "status_text": "",
+            "eyebrow": "Case study",
+            "heading": "Project title",
+            "text": "<p>+47% conversion after the relaunch — here's how we got there.</p>",
+            "button_label": "",
+            "button_label_2": "",
+            "show_scroll_hint": false,
+            "color_scheme": "scheme-1",
+            "padding_top": 96,
+            "padding_bottom": 48
+          }
+        },
+        "visual": {
+          "type": "image",
+          "settings": {
+            "ratio": "wide",
+            "width": "full"
+          }
+        },
+        "challenge": {
+          "type": "media-text",
+          "settings": {
+            "index": "01",
+            "eyebrow": "The challenge",
+            "heading": "Where we started",
+            "text": "<p>Describe the starting point: the business problem, the numbers, the constraints. Concrete beats vague — one real metric says more than three adjectives.</p>",
+            "ratio": "landscape",
+            "color_scheme": "scheme-1"
+          }
+        },
+        "solution": {
+          "type": "media-text",
+          "settings": {
+            "index": "02",
+            "eyebrow": "The approach",
+            "heading": "What we did",
+            "text": "<p>Walk through the key decisions: strategy, design direction, technical choices. Show the thinking, not just the output.</p>",
+            "ratio": "landscape",
+            "flip": true,
+            "color_scheme": "scheme-1"
+          }
+        },
+        "results": {
+          "type": "stats",
+          "settings": {
+            "eyebrow": "The results",
+            "index": "03",
+            "columns": 3,
+            "color_scheme": "scheme-2"
+          },
+          "blocks": {
+            "kpi_1": {
+              "type": "_stat",
+              "settings": {
+                "value": "47",
+                "prefix": "+",
+                "suffix": "%",
+                "label": "Conversion rate"
+              }
+            },
+            "kpi_2": {
+              "type": "_stat",
+              "settings": {
+                "value": "2.4",
+                "suffix": "x",
+                "label": "Average order value"
+              }
+            },
+            "kpi_3": {
+              "type": "_stat",
+              "settings": {
+                "value": "30",
+                "prefix": "-",
+                "suffix": "%",
+                "label": "Bounce rate"
+              }
+            }
+          },
+          "block_order": [
+            "kpi_1",
+            "kpi_2",
+            "kpi_3"
+          ]
+        },
+        "quote": {
+          "type": "testimonials",
+          "settings": {
+            "eyebrow": "",
+            "heading": "",
+            "layout": "single",
+            "color_scheme": "scheme-1"
+          },
+          "blocks": {
+            "quote_1": {
+              "type": "_testimonial",
+              "settings": {
+                "quote": "Working with this team felt like having co-founders. They challenged our brief, hit every deadline and the results exceeded our targets.",
+                "author": "Kim Larsen",
+                "role": "CMO, Nordwind"
+              }
+            }
+          },
+          "block_order": [
+            "quote_1"
+          ]
+        },
+        "next": {
+          "type": "cta",
+          "settings": {
+            "eyebrow": "Keep exploring",
+            "heading": "Next <em>project</em>.",
+            "button_label": "View work",
+            "color_scheme": "scheme-2"
+          }
+        }
+      },
+      "block_order": [
+        "intro",
+        "visual",
+        "challenge",
+        "solution",
+        "results",
+        "quote",
+        "next"
+      ],
+      "settings": {}
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

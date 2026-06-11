@@ -1,0 +1,14 @@
+{
+  "sections": {
+    "main": {
+      "type": "case-study",
+      "settings": {
+        "show_next": true,
+        "color_scheme": "scheme-1"
+      }
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

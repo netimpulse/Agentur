@@ -1,0 +1,193 @@
+{% comment %}
+  Complete landing page composition: hero, client logos, services,
+  marquee, portfolio, KPIs, process, testimonials, insights and CTA —
+  one section, fully editable per block.
+{% endcomment %}
+
+{% content_for 'blocks' %}
+
+{% schema %}
+{
+  "name": "t:sections.landing_page",
+  "blocks": [{ "type": "@theme" }],
+  "settings": [],
+  "disabled_on": {
+    "groups": ["header", "footer"]
+  },
+  "presets": [
+    {
+      "name": "t:sections.landing_page",
+      "category": "t:categories.pages",
+      "blocks": [
+        {
+          "type": "hero",
+          "settings": {
+            "layout": "statement",
+            "full_height": true,
+            "color_scheme": "scheme-1"
+          }
+        },
+        {
+          "type": "logo-list",
+          "settings": {
+            "layout": "marquee",
+            "color_scheme": "scheme-1"
+          },
+          "blocks": [
+            { "type": "_logo", "settings": { "label": "Studio One" } },
+            { "type": "_logo", "settings": { "label": "Nordwind" } },
+            { "type": "_logo", "settings": { "label": "Atlas & Co" } },
+            { "type": "_logo", "settings": { "label": "Verve" } },
+            { "type": "_logo", "settings": { "label": "Hafen 12" } },
+            { "type": "_logo", "settings": { "label": "Mono" } }
+          ]
+        },
+        {
+          "type": "services",
+          "settings": {
+            "index": "01",
+            "color_scheme": "scheme-1"
+          },
+          "blocks": [
+            {
+              "type": "_service",
+              "settings": {
+                "title": "t:defaults.service_1_title",
+                "description": "t:defaults.service_text",
+                "tags": "t:defaults.service_1_tags"
+              }
+            },
+            {
+              "type": "_service",
+              "settings": {
+                "title": "t:defaults.service_2_title",
+                "description": "t:defaults.service_text",
+                "tags": "t:defaults.service_2_tags"
+              }
+            },
+            {
+              "type": "_service",
+              "settings": {
+                "title": "t:defaults.service_3_title",
+                "description": "t:defaults.service_text",
+                "tags": "t:defaults.service_3_tags"
+              }
+            },
+            {
+              "type": "_service",
+              "settings": {
+                "title": "t:defaults.service_4_title",
+                "description": "t:defaults.service_text",
+                "tags": "t:defaults.service_4_tags"
+              }
+            }
+          ]
+        },
+        {
+          "type": "marquee",
+          "settings": {
+            "color_scheme": "scheme-3",
+            "size": "medium"
+          }
+        },
+        {
+          "type": "portfolio",
+          "settings": {
+            "index": "02",
+            "source": "manual",
+            "layout": "editorial",
+            "color_scheme": "scheme-1"
+          },
+          "blocks": [
+            {
+              "type": "_project",
+              "settings": {
+                "title": "t:defaults.project_1_title",
+                "client": "t:defaults.project_1_client",
+                "tags": "t:defaults.project_1_tags"
+              }
+            },
+            {
+              "type": "_project",
+              "settings": {
+                "title": "t:defaults.project_2_title",
+                "client": "t:defaults.project_2_client",
+                "tags": "t:defaults.project_2_tags"
+              }
+            },
+            {
+              "type": "_project",
+              "settings": {
+                "title": "t:defaults.project_3_title",
+                "client": "t:defaults.project_3_client",
+                "tags": "t:defaults.project_3_tags"
+              }
+            },
+            {
+              "type": "_project",
+              "settings": {
+                "title": "t:defaults.project_4_title",
+                "client": "t:defaults.project_4_client",
+                "tags": "t:defaults.project_4_tags"
+              }
+            }
+          ]
+        },
+        {
+          "type": "stats",
+          "settings": {
+            "color_scheme": "scheme-2"
+          },
+          "blocks": [
+            { "type": "_stat", "settings": { "value": "150", "suffix": "+", "label": "t:defaults.stat_1_label" } },
+            { "type": "_stat", "settings": { "value": "12", "suffix": "", "label": "t:defaults.stat_2_label" } },
+            { "type": "_stat", "settings": { "value": "98", "suffix": "%", "label": "t:defaults.stat_3_label" } },
+            { "type": "_stat", "settings": { "value": "15", "suffix": "+", "label": "t:defaults.stat_4_label" } }
+          ]
+        },
+        {
+          "type": "process",
+          "settings": {
+            "index": "03",
+            "layout": "vertical",
+            "color_scheme": "scheme-1"
+          },
+          "blocks": [
+            { "type": "_process-step", "settings": { "title": "t:defaults.step_1_title", "text": "t:defaults.step_1_text", "tag": "t:defaults.step_1_tag" } },
+            { "type": "_process-step", "settings": { "title": "t:defaults.step_2_title", "text": "t:defaults.step_2_text", "tag": "t:defaults.step_2_tag" } },
+            { "type": "_process-step", "settings": { "title": "t:defaults.step_3_title", "text": "t:defaults.step_3_text", "tag": "t:defaults.step_3_tag" } },
+            { "type": "_process-step", "settings": { "title": "t:defaults.step_4_title", "text": "t:defaults.step_4_text", "tag": "t:defaults.step_4_tag" } }
+          ]
+        },
+        {
+          "type": "testimonials",
+          "settings": {
+            "index": "04",
+            "layout": "scroll",
+            "color_scheme": "scheme-4"
+          },
+          "blocks": [
+            { "type": "_testimonial", "settings": { "quote": "t:defaults.testimonial_quote", "author": "t:defaults.testimonial_author", "role": "t:defaults.testimonial_role" } },
+            { "type": "_testimonial", "settings": { "quote": "t:defaults.testimonial_quote_2", "author": "t:defaults.testimonial_author_2", "role": "t:defaults.testimonial_role_2" } },
+            { "type": "_testimonial", "settings": { "quote": "t:defaults.testimonial_quote", "author": "t:defaults.testimonial_author", "role": "t:defaults.testimonial_role" } }
+          ]
+        },
+        {
+          "type": "blog-posts",
+          "settings": {
+            "index": "05",
+            "color_scheme": "scheme-1"
+          }
+        },
+        {
+          "type": "cta",
+          "settings": {
+            "index": "06",
+            "color_scheme": "scheme-2"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

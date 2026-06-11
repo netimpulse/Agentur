@@ -1,0 +1,273 @@
+{% comment %}
+  Case study detail section for the article.case-study template.
+  Renders a blog article as an agency case study: client eyebrow,
+  display title, meta fact table (metafields with graceful fallbacks),
+  full-bleed key visual, prose content and next-project teaser.
+
+  Expected (optional) article metafields, namespace "custom":
+  client, industry, year, services, website
+{% endcomment %}
+
+{%- liquid
+  assign cs_client = article.metafields.custom.client.value
+  assign cs_industry = article.metafields.custom.industry.value
+  assign cs_year = article.metafields.custom.year.value
+  assign cs_services = article.metafields.custom.services.value
+  assign cs_website = article.metafields.custom.website.value
+
+  if cs_year == blank
+    assign cs_year = article.published_at | date: '%Y'
+  endif
+-%}
+
+<article class="main-case color-{{ section.settings.color_scheme.id }}">
+  <header class="main-case__header">
+    <p class="eyebrow">
+      {%- if cs_client != blank -%}
+        {{ cs_client }}
+      {%- else -%}
+        {{ 'case_study.label' | t }}
+      {%- endif -%}
+    </p>
+    <h1 class="main-case__title h0">{{ article.title }}</h1>
+
+    {%- if article.excerpt != blank -%}
+      <p class="main-case__lead">{{ article.excerpt | strip_html }}</p>
+    {%- endif -%}
+  </header>
+
+  <dl class="main-case__facts">
+    {%- if cs_client != blank -%}
+      <div class="main-case__fact">
+        <dt class="meta-label">{{ 'case_study.client' | t }}</dt>
+        <dd>{{ cs_client }}</dd>
+      </div>
+    {%- endif -%}
+    {%- if cs_industry != blank -%}
+      <div class="main-case__fact">
+        <dt class="meta-label">{{ 'case_study.industry' | t }}</dt>
+        <dd>{{ cs_industry }}</dd>
+      </div>
+    {%- endif -%}
+    <div class="main-case__fact">
+      <dt class="meta-label">{{ 'case_study.year' | t }}</dt>
+      <dd>{{ cs_year }}</dd>
+    </div>
+    <div class="main-case__fact">
+      <dt class="meta-label">{{ 'case_study.services' | t }}</dt>
+      <dd>
+        {%- if cs_services != blank -%}
+          {%- if cs_services.first -%}
+            {{ cs_services | join: ', ' }}
+          {%- else -%}
+            {{ cs_services }}
+          {%- endif -%}
+        {%- elsif article.tags.size > 0 -%}
+          {{ article.tags | join: ', ' }}
+        {%- else -%}
+          &mdash;
+        {%- endif -%}
+      </dd>
+    </div>
+    {%- if cs_website != blank -%}
+      <div class="main-case__fact">
+        <dt class="meta-label">{{ 'case_study.website' | t }}</dt>
+        <dd>
+          <a href="{{ cs_website }}" target="_blank" rel="noopener">
+            {{ cs_website | remove: 'https://' | remove: 'http://' | split: '/' | first }}
+            {% render 'icon', name: 'arrow-up-right', class: 'main-case__fact-icon' %}
+          </a>
+        </dd>
+      </div>
+    {%- endif -%}
+  </dl>
+
+  {%- if article.image != blank -%}
+    {%- assign hero_alt = article.image.alt | default: article.title | escape -%}
+    <div class="main-case__hero">
+      {{ article.image | image_url: width: 3000 | image_tag: alt: hero_alt, loading: 'eager', fetchpriority: 'high', sizes: '100vw', widths: '750, 1100, 1500, 2200, 3000' }}
+    </div>
+  {%- endif -%}
+
+  <div class="main-case__body prose">
+    {{ article.content }}
+  </div>
+
+  <footer class="main-case__footer">
+    <a class="btn btn--link" href="{{ blog.url }}">
+      {% render 'icon', name: 'arrow-left' %}
+      <span>{{ 'case_study.back_to_overview' | t }}</span>
+    </a>
+  </footer>
+
+  {%- if section.settings.show_next and blog.next_article -%}
+    <a class="main-case__next color-scheme-2" href="{{ blog.next_article.url }}">
+      <span class="eyebrow">{{ 'case_study.next_project' | t }}</span>
+      <span class="main-case__next-title h1">
+        {{ blog.next_article.title }}
+        {% render 'icon', name: 'arrow-up-right', class: 'main-case__next-icon' %}
+      </span>
+    </a>
+  {%- endif -%}
+</article>
+
+{% stylesheet %}
+  .main-case {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: var(--content-grid);
+    padding-top: clamp(4rem, 6vw, 8rem);
+    row-gap: clamp(2.4rem, 4vw, 4.8rem);
+  }
+
+  .main-case > * {
+    grid-column: 2;
+  }
+
+  .main-case__header {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+  }
+
+  .main-case__lead {
+    margin: 0;
+    max-width: 56ch;
+    font-size: clamp(1.8rem, 2.2vw, 2.4rem);
+    line-height: 1.5;
+  }
+
+  .main-case__facts {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+    gap: 0;
+    margin: 0;
+    border-top: 0.1rem solid rgba(var(--color-foreground), 0.18);
+    border-bottom: 0.1rem solid rgba(var(--color-foreground), 0.18);
+  }
+
+  .main-case__fact {
+    padding: 1.6rem 2rem 1.6rem 0;
+  }
+
+  .main-case__fact + .main-case__fact {
+    padding-left: 2rem;
+    border-left: 0.1rem solid rgba(var(--color-foreground), 0.18);
+  }
+
+  .main-case__fact dd {
+    margin: 0.6rem 0 0;
+    font-family: var(--font-accent--family);
+    font-size: 1.4rem;
+  }
+
+  .main-case__fact dd a {
+    color: inherit;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+  }
+
+  .main-case__fact-icon {
+    width: 1.2rem;
+    height: 1.2rem;
+  }
+
+  .main-case__hero {
+    grid-column: 1 / -1;
+    max-height: 80svh;
+    overflow: hidden;
+  }
+
+  .main-case__hero img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .main-case__body {
+    margin: 0 auto;
+    width: 100%;
+    max-width: 84rem;
+    line-height: 1.7;
+  }
+
+  .main-case__footer {
+    max-width: 84rem;
+    margin: 0 auto;
+    width: 100%;
+    padding-bottom: clamp(2.4rem, 4vw, 4.8rem);
+  }
+
+  .main-case__next {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: var(--content-grid);
+    padding: clamp(4.8rem, 8vw, 9.6rem) 0;
+    text-decoration: none;
+    row-gap: 1.6rem;
+  }
+
+  .main-case__next > * {
+    grid-column: 2;
+  }
+
+  .main-case__next-title {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 2.4rem;
+  }
+
+  .main-case__next-icon {
+    width: clamp(2.4rem, 4vw, 4.8rem);
+    height: clamp(2.4rem, 4vw, 4.8rem);
+    flex: none;
+    transition: transform 0.25s ease;
+  }
+
+  .main-case__next:hover .main-case__next-icon {
+    transform: translate(0.5rem, -0.5rem);
+  }
+
+  @media screen and (max-width: 749px) {
+    .main-case__fact + .main-case__fact {
+      padding-left: 0;
+      border-left: none;
+    }
+
+    .main-case__facts {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .main-case__next-icon {
+      transition: none;
+    }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "t:sections.case_study",
+  "settings": [
+    {
+      "type": "paragraph",
+      "content": "t:info.case_study_metafields"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_next",
+      "label": "t:labels.show_next_project",
+      "default": true
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "t:labels.color_scheme",
+      "default": "scheme-1"
+    }
+  ]
+}
+{% endschema %}

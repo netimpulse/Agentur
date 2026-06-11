@@ -1,0 +1,54 @@
+{
+  "sections": {
+    "main": {
+      "type": "work-page",
+      "blocks": {
+        "intro": {
+          "type": "hero",
+          "settings": {
+            "layout": "statement",
+            "full_height": false,
+            "status_text": "",
+            "eyebrow": "Selected work",
+            "heading": "Work",
+            "text": "<p>A selection of projects we're proud of — and results our clients measure.</p>",
+            "button_label": "",
+            "button_label_2": "",
+            "show_scroll_hint": false,
+            "color_scheme": "scheme-1",
+            "padding_top": 96,
+            "padding_bottom": 48
+          }
+        },
+        "portfolio": {
+          "type": "portfolio",
+          "settings": {
+            "eyebrow": "",
+            "heading": "",
+            "source": "blog",
+            "limit": 12,
+            "layout": "editorial",
+            "show_view_all": false,
+            "color_scheme": "scheme-1",
+            "padding_top": 24
+          }
+        },
+        "cta": {
+          "type": "cta",
+          "settings": {
+            "color_scheme": "scheme-2"
+          }
+        }
+      },
+      "block_order": [
+        "intro",
+        "portfolio",
+        "cta"
+      ],
+      "settings": {}
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

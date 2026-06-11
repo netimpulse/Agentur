@@ -1,0 +1,64 @@
+{
+  "sections": {
+    "main": {
+      "type": "contact-page",
+      "blocks": {
+        "contact": {
+          "type": "contact-form",
+          "settings": {
+            "index": "01",
+            "color_scheme": "scheme-1"
+          }
+        },
+        "marquee": {
+          "type": "marquee",
+          "settings": {
+            "color_scheme": "scheme-3",
+            "size": "small"
+          }
+        },
+        "faq": {
+          "type": "faq",
+          "settings": {
+            "index": "02",
+            "color_scheme": "scheme-1"
+          },
+          "blocks": {
+            "faq_1": {
+              "type": "_faq-item",
+              "settings": {
+                "question": "What does a project cost?"
+              }
+            },
+            "faq_2": {
+              "type": "_faq-item",
+              "settings": {
+                "question": "How long does a typical project take?"
+              }
+            },
+            "faq_3": {
+              "type": "_faq-item",
+              "settings": {
+                "question": "How do we get started?"
+              }
+            }
+          },
+          "block_order": [
+            "faq_1",
+            "faq_2",
+            "faq_3"
+          ]
+        }
+      },
+      "block_order": [
+        "contact",
+        "marquee",
+        "faq"
+      ],
+      "settings": {}
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

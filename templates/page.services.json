@@ -1,0 +1,174 @@
+{
+  "sections": {
+    "main": {
+      "type": "services-page",
+      "blocks": {
+        "intro": {
+          "type": "hero",
+          "settings": {
+            "layout": "statement",
+            "full_height": false,
+            "status_text": "",
+            "eyebrow": "What we do",
+            "heading": "Full-service. <em>Zero fluff.</em>",
+            "text": "<p>Four disciplines, one team. We take ownership from strategy to launch.</p>",
+            "button_label": "",
+            "button_label_2": "",
+            "show_scroll_hint": false,
+            "color_scheme": "scheme-1",
+            "padding_top": 96,
+            "padding_bottom": 96
+          }
+        },
+        "services": {
+          "type": "services",
+          "settings": {
+            "index": "01",
+            "color_scheme": "scheme-1"
+          },
+          "blocks": {
+            "service_1": {
+              "type": "_service",
+              "settings": {
+                "title": "Brand strategy",
+                "tags": "Positioning, Naming, Messaging"
+              }
+            },
+            "service_2": {
+              "type": "_service",
+              "settings": {
+                "title": "Visual identity",
+                "tags": "Logo, Design system, Guidelines"
+              }
+            },
+            "service_3": {
+              "type": "_service",
+              "settings": {
+                "title": "Web & e-commerce",
+                "tags": "UX/UI, Shopify, Development"
+              }
+            },
+            "service_4": {
+              "type": "_service",
+              "settings": {
+                "title": "Growth & content",
+                "tags": "SEO, Campaigns, Social"
+              }
+            }
+          },
+          "block_order": [
+            "service_1",
+            "service_2",
+            "service_3",
+            "service_4"
+          ]
+        },
+        "process": {
+          "type": "process",
+          "settings": {
+            "index": "02",
+            "layout": "horizontal",
+            "color_scheme": "scheme-2"
+          },
+          "blocks": {
+            "step_1": {
+              "type": "_process-step",
+              "settings": {
+                "title": "Discovery",
+                "text": "<p>We dig into your business, market and audience. Workshops and research turn assumptions into insight.</p>",
+                "tag": "1–2 weeks"
+              }
+            },
+            "step_2": {
+              "type": "_process-step",
+              "settings": {
+                "title": "Strategy & concept",
+                "text": "<p>Positioning, creative direction and a roadmap everyone signs off on — before any pixels are pushed.</p>",
+                "tag": "2 weeks"
+              }
+            },
+            "step_3": {
+              "type": "_process-step",
+              "settings": {
+                "title": "Design & build",
+                "text": "<p>Iterative sprints with weekly reviews. You see progress every Friday, not just at the end.</p>",
+                "tag": "4–8 weeks"
+              }
+            },
+            "step_4": {
+              "type": "_process-step",
+              "settings": {
+                "title": "Launch & grow",
+                "text": "<p>We ship, measure and optimize. Most clients stay for ongoing growth — that's the best compliment.</p>",
+                "tag": "Ongoing"
+              }
+            }
+          },
+          "block_order": [
+            "step_1",
+            "step_2",
+            "step_3",
+            "step_4"
+          ]
+        },
+        "faq": {
+          "type": "faq",
+          "settings": {
+            "index": "03",
+            "color_scheme": "scheme-4"
+          },
+          "blocks": {
+            "faq_1": {
+              "type": "_faq-item",
+              "settings": {
+                "question": "What does a project cost?"
+              }
+            },
+            "faq_2": {
+              "type": "_faq-item",
+              "settings": {
+                "question": "How long does a typical project take?"
+              }
+            },
+            "faq_3": {
+              "type": "_faq-item",
+              "settings": {
+                "question": "How do we get started?"
+              }
+            },
+            "faq_4": {
+              "type": "_faq-item",
+              "settings": {
+                "question": "Do you work with existing brands?"
+              }
+            }
+          },
+          "block_order": [
+            "faq_1",
+            "faq_2",
+            "faq_3",
+            "faq_4"
+          ]
+        },
+        "cta": {
+          "type": "cta",
+          "settings": {
+            "index": "04",
+            "color_scheme": "scheme-2"
+          }
+        }
+      },
+      "block_order": [
+        "intro",
+        "services",
+        "process",
+        "faq",
+        "cta"
+      ],
+      "settings": {}
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

@@ -1,83 +1,154 @@
 {% comment %}
-  This section is used in the list-collections template to render a list of
-  collections.
-
-  https://shopify.dev/docs/storefronts/themes/architecture/templates/collection
+  Main list-collections section: grid of collection cards.
 {% endcomment %}
 
-<h1>{{ 'collections.title' | t }}</h1>
-
 <div
-  class="collections {{ section.settings.grid_item_width }}"
-  style="--grid-gap: {{ section.settings.grid_gap }}px"
+  class="main-collections color-{{ section.settings.color_scheme.id }}"
+  style="--band-pt: {{ section.settings.padding_top }}px; --band-pb: {{ section.settings.padding_bottom }}px;"
 >
-  {% for collection in collections %}
-    <a class="collection-card" href="{{ collection.url }}">
-      {% if collection.featured_image %}
-        {% render 'image',
-          class: 'collection-card__image',
-          image: collection.featured_image,
-          width: 600,
-          height: 600,
-          crop: 'center'
-        %}
-      {% endif %}
+  <div class="main-collections__inner">
+    <header class="main-collections__header">
+      <h1 class="h1">{{ 'collections.title' | t }}</h1>
+    </header>
 
-      <div class="collection-card__content">
-        <p>{{ collection.title }}</p>
-
-        {% if collection.description %}
-          <p>{{ collection.description | strip_html | truncatewords: 15 }}</p>
-        {% endif %}
+    {%- paginate collections by 12 -%}
+      <div class="main-collections__grid">
+        {%- for collection in collections -%}
+          <a class="collection-card reveal" href="{{ collection.url }}">
+            <div class="collection-card__frame">
+              {%- if collection.featured_image != blank -%}
+                {%- assign coll_alt = collection.featured_image.alt | default: collection.title | escape -%}
+                {{ collection.featured_image | image_url: width: 1100 | image_tag: alt: coll_alt, loading: 'lazy', sizes: '(min-width: 990px) 33vw, (min-width: 600px) 50vw, 100vw', widths: '400, 600, 850, 1100', class: 'collection-card__image' }}
+              {%- else -%}
+                <div class="placeholder-media">{{ 'collection-1' | placeholder_svg_tag }}</div>
+              {%- endif -%}
+            </div>
+            <div class="collection-card__info">
+              <h2 class="h4">{{ collection.title }}</h2>
+              <span class="meta-value">{{ 'collections.products_count' | t: count: collection.products_count }}</span>
+            </div>
+          </a>
+        {%- endfor -%}
       </div>
-    </a>
-  {% endfor %}
+
+      {%- if paginate.pages > 1 -%}
+        <nav class="pagination" aria-label="{{ 'general.pagination.label' | t }}">
+          {{- paginate | default_pagination -}}
+        </nav>
+      {%- endif -%}
+    {%- endpaginate -%}
+  </div>
 </div>
 
 {% stylesheet %}
-  .collections {
+  .main-collections {
+    grid-column: 1 / -1;
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(min(var(--collection-card-size), 100%), 1fr));
-    gap: var(--grid-gap);
+    grid-template-columns: var(--content-grid);
+    padding-top: var(--band-pt, 6.4rem);
+    padding-bottom: var(--band-pb, 6.4rem);
   }
-  .collections--compact {
-    --collection-card-size: 160px;
+
+  .main-collections > * {
+    grid-column: 2;
   }
-  .collections--full {
-    --collection-card-size: 280px;
+
+  .main-collections__header {
+    margin-bottom: clamp(2.4rem, 4vw, 4.8rem);
   }
+
+  .main-collections__grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: clamp(2.4rem, 3vw, 4rem) clamp(1.6rem, 2vw, 2.4rem);
+  }
+
   .collection-card {
     display: flex;
     flex-direction: column;
+    gap: 1.2rem;
+    text-decoration: none;
+    color: rgb(var(--color-foreground));
+  }
+
+  .collection-card__frame {
+    aspect-ratio: 4 / 3;
+    overflow: hidden;
+    border-radius: var(--style-border-radius-cards);
+    background: rgba(var(--color-foreground), 0.06);
+  }
+
+  .collection-card__image {
     width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .collection-card:hover .collection-card__image {
+    transform: scale(var(--hover-zoom-scale, 1.05));
+  }
+
+  .collection-card__info {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1.2rem;
+  }
+
+  .collection-card__info h2 {
+    margin: 0;
+  }
+
+  @media screen and (max-width: 989px) {
+    .main-collections__grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media screen and (max-width: 599px) {
+    .main-collections__grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .collection-card__image {
+      transition: none;
+    }
   }
 {% endstylesheet %}
 
 {% schema %}
 {
-  "name": "t:general.collections_grid",
+  "name": "t:general.collections",
   "settings": [
     {
-      "type": "select",
-      "id": "grid_item_width",
-      "label": "t:labels.grid_item_width",
-      "options": [
-        { "value": "collections--compact", "label": "t:options.size.small" },
-        { "value": "collections--full", "label": "t:options.size.large" }
-      ],
-      "default": "collections--full"
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "t:labels.color_scheme",
+      "default": "scheme-1"
     },
     {
       "type": "range",
-      "id": "grid_gap",
-      "label": "t:labels.grid_gap",
+      "id": "padding_top",
       "min": 0,
-      "max": 50,
-      "step": 5,
+      "max": 160,
+      "step": 8,
       "unit": "px",
-      "default": 10
+      "label": "t:labels.padding_top",
+      "default": 80
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 160,
+      "step": 8,
+      "unit": "px",
+      "label": "t:labels.padding_bottom",
+      "default": 96
     }
-  ],
-  "presets": [{ "name": "t:general.collections_grid" }]
+  ]
 }
 {% endschema %}

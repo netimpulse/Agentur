@@ -16,6 +16,7 @@ export default defineConfig({
   globalSetup: "./tests/global-setup.ts",
   use: {
     baseURL: "https://handwerker-yamrvgge.myshopify.com",
+    ignoreHTTPSErrors: true,
     storageState: "playwright/.auth/storefront.json",
     screenshot: "only-on-failure",
     video: "retain-on-failure",
@@ -23,6 +24,6 @@ export default defineConfig({
   },
   projects: [
     { name: "desktop", use: { ...devices["Desktop Chrome"], viewport: { width: 1440, height: 900 } } },
-    { name: "mobile",  use: { ...devices["iPhone 13"] } },
+    { name: "mobile",  use: { ...devices["Pixel 7"] } },
   ],
 });

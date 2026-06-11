@@ -1,0 +1,348 @@
+{% doc %}
+  Contact band: info column (heading, text, contact details, socials)
+  next to the Shopify contact form with optional phone, company and
+  budget fields. Submissions arrive via the store's contact email.
+{% enddoc %}
+
+<div
+  class="band block-contact color-{{ block.settings.color_scheme.id }}"
+  style="--band-pt: {{ block.settings.padding_top }}px; --band-pb: {{ block.settings.padding_bottom }}px;"
+  {{ block.shopify_attributes }}
+>
+  <div class="block-contact__inner">
+    <div class="block-contact__info">
+      {% render 'block-heading',
+        eyebrow: block.settings.eyebrow,
+        index: block.settings.index,
+        heading: block.settings.heading,
+        text: block.settings.text
+      %}
+
+      <dl class="block-contact__details">
+        {%- if block.settings.contact_email != blank -%}
+          <div class="block-contact__detail">
+            <dt class="meta-label">{{ 'contact.details.email' | t }}</dt>
+            <dd><a href="mailto:{{ block.settings.contact_email }}">{{ block.settings.contact_email }}</a></dd>
+          </div>
+        {%- endif -%}
+        {%- if block.settings.contact_phone != blank -%}
+          <div class="block-contact__detail">
+            <dt class="meta-label">{{ 'contact.details.phone' | t }}</dt>
+            <dd><a href="tel:{{ block.settings.contact_phone | remove: ' ' }}">{{ block.settings.contact_phone }}</a></dd>
+          </div>
+        {%- endif -%}
+        {%- if block.settings.contact_address != blank -%}
+          <div class="block-contact__detail">
+            <dt class="meta-label">{{ 'contact.details.address' | t }}</dt>
+            <dd>{{ block.settings.contact_address }}</dd>
+          </div>
+        {%- endif -%}
+        {%- if block.settings.contact_hours != blank -%}
+          <div class="block-contact__detail">
+            <dt class="meta-label">{{ 'contact.details.hours' | t }}</dt>
+            <dd>{{ block.settings.contact_hours }}</dd>
+          </div>
+        {%- endif -%}
+      </dl>
+
+      {%- if block.settings.show_socials -%}
+        {% render 'social-icons' %}
+      {%- endif -%}
+    </div>
+
+    <div class="block-contact__form-wrap">
+      {%- form 'contact', class: 'block-contact__form' -%}
+        {%- if form.posted_successfully? -%}
+          <div class="form__message" role="status" tabindex="-1" autofocus>
+            {{ 'contact.form.post_success' | t }}
+          </div>
+        {%- elsif form.errors -%}
+          <div class="form__message" role="alert" tabindex="-1" autofocus>
+            <p>{{ 'contact.form.error_heading' | t }}</p>
+            <ul>
+              {%- for field in form.errors -%}
+                <li>{{ form.errors.translated_fields[field] | capitalize }} {{ form.errors.messages[field] }}</li>
+              {%- endfor -%}
+            </ul>
+          </div>
+        {%- endif -%}
+
+        <div class="block-contact__row">
+          <div class="field">
+            <label class="field__label" for="ContactName-{{ block.id }}">{{ 'contact.form.name' | t }}</label>
+            <input
+              class="field__input"
+              type="text"
+              id="ContactName-{{ block.id }}"
+              name="contact[name]"
+              value="{% if form.name %}{{ form.name }}{% elsif customer %}{{ customer.name }}{% endif %}"
+              autocomplete="name"
+              required
+            >
+          </div>
+          <div class="field">
+            <label class="field__label" for="ContactEmail-{{ block.id }}">{{ 'contact.form.email' | t }}</label>
+            <input
+              class="field__input"
+              type="email"
+              id="ContactEmail-{{ block.id }}"
+              name="contact[email]"
+              value="{% if form.email %}{{ form.email }}{% elsif customer %}{{ customer.email }}{% endif %}"
+              autocomplete="email"
+              spellcheck="false"
+              autocapitalize="off"
+              required
+            >
+          </div>
+        </div>
+
+        <div class="block-contact__row">
+          {%- if block.settings.show_phone -%}
+            <div class="field">
+              <label class="field__label" for="ContactPhone-{{ block.id }}">{{ 'contact.form.phone' | t }}</label>
+              <input
+                class="field__input"
+                type="tel"
+                id="ContactPhone-{{ block.id }}"
+                name="contact[phone]"
+                value="{{ form.phone }}"
+                autocomplete="tel"
+              >
+            </div>
+          {%- endif -%}
+          {%- if block.settings.show_company -%}
+            <div class="field">
+              <label class="field__label" for="ContactCompany-{{ block.id }}">{{ 'contact.form.company' | t }}</label>
+              <input
+                class="field__input"
+                type="text"
+                id="ContactCompany-{{ block.id }}"
+                name="contact[{{ 'contact.form.company' | t }}]"
+                autocomplete="organization"
+              >
+            </div>
+          {%- endif -%}
+        </div>
+
+        {%- if block.settings.show_budget and block.settings.budget_options != blank -%}
+          <div class="field">
+            <label class="field__label" for="ContactBudget-{{ block.id }}">{{ 'contact.form.budget' | t }}</label>
+            <select id="ContactBudget-{{ block.id }}" name="contact[{{ 'contact.form.budget' | t }}]">
+              <option value="">{{ 'contact.form.budget_placeholder' | t }}</option>
+              {%- assign budget_options = block.settings.budget_options | newline_to_br | split: '<br />' -%}
+              {%- for option in budget_options -%}
+                {%- assign option_stripped = option | strip -%}
+                {%- if option_stripped != blank -%}
+                  <option value="{{ option_stripped | escape }}">{{ option_stripped }}</option>
+                {%- endif -%}
+              {%- endfor -%}
+            </select>
+          </div>
+        {%- endif -%}
+
+        <div class="field">
+          <label class="field__label" for="ContactMessage-{{ block.id }}">{{ 'contact.form.message' | t }}</label>
+          <textarea
+            class="field__input"
+            id="ContactMessage-{{ block.id }}"
+            name="contact[body]"
+            rows="6"
+            required
+          >{{ form.body }}</textarea>
+        </div>
+
+        <button type="submit" class="btn btn--primary block-contact__submit">
+          <span>{{ 'contact.form.send' | t }}</span>
+          {%- if settings.button_arrows -%}
+            {% render 'icon', name: 'arrow-up-right' %}
+          {%- endif -%}
+        </button>
+      {%- endform -%}
+    </div>
+  </div>
+</div>
+
+{% stylesheet %}
+  .block-contact__inner {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: clamp(3.2rem, 6vw, 9.6rem);
+    align-items: start;
+  }
+
+  .block-contact__details {
+    display: flex;
+    flex-direction: column;
+    gap: 1.6rem;
+    margin: 0 0 2.4rem;
+  }
+
+  .block-contact__detail dd {
+    margin: 0.3rem 0 0;
+    font-size: 1.6rem;
+  }
+
+  .block-contact__detail a {
+    color: inherit;
+  }
+
+  .block-contact__form {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+  }
+
+  .block-contact__row {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 2rem;
+  }
+
+  .block-contact__row:empty {
+    display: none;
+  }
+
+  .block-contact__submit {
+    align-self: flex-start;
+  }
+
+  @media screen and (max-width: 989px) {
+    .block-contact__inner {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media screen and (max-width: 599px) {
+    .block-contact__row {
+      grid-template-columns: 1fr;
+    }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "t:blocks.contact_form",
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "t:labels.eyebrow",
+      "default": "t:defaults.contact_eyebrow"
+    },
+    {
+      "type": "text",
+      "id": "index",
+      "label": "t:labels.index",
+      "info": "t:info.index"
+    },
+    {
+      "type": "inline_richtext",
+      "id": "heading",
+      "label": "t:labels.heading",
+      "default": "t:defaults.contact_heading"
+    },
+    {
+      "type": "richtext",
+      "id": "text",
+      "label": "t:labels.text",
+      "default": "t:defaults.contact_text"
+    },
+    {
+      "type": "header",
+      "content": "t:settings.contact_details"
+    },
+    {
+      "type": "text",
+      "id": "contact_email",
+      "label": "t:labels.email"
+    },
+    {
+      "type": "text",
+      "id": "contact_phone",
+      "label": "t:labels.phone"
+    },
+    {
+      "type": "textarea",
+      "id": "contact_address",
+      "label": "t:labels.address"
+    },
+    {
+      "type": "text",
+      "id": "contact_hours",
+      "label": "t:labels.hours"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_socials",
+      "label": "t:labels.show_social_icons",
+      "default": true
+    },
+    {
+      "type": "header",
+      "content": "t:settings.form_fields"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_phone",
+      "label": "t:labels.show_phone_field",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_company",
+      "label": "t:labels.show_company_field",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_budget",
+      "label": "t:labels.show_budget_field",
+      "default": true
+    },
+    {
+      "type": "textarea",
+      "id": "budget_options",
+      "label": "t:labels.budget_options",
+      "info": "t:info.budget_options",
+      "default": "t:defaults.budget_options",
+      "visible_if": "{{ block.settings.show_budget }}"
+    },
+    {
+      "type": "header",
+      "content": "t:general.style"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "t:labels.color_scheme",
+      "default": "scheme-1"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 160,
+      "step": 8,
+      "unit": "px",
+      "label": "t:labels.padding_top",
+      "default": 96
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 160,
+      "step": 8,
+      "unit": "px",
+      "label": "t:labels.padding_bottom",
+      "default": 96
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:blocks.contact_form",
+      "category": "t:categories.agency"
+    }
+  ]
+}
+{% endschema %}

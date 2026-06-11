@@ -1,0 +1,131 @@
+{% doc %}
+  Renders the social media icon links configured in theme settings.
+
+  @param {string} [class] - Extra classes for the list
+
+  @example
+  {% render 'social-icons' %}
+{% enddoc %}
+
+{%- liquid
+  assign has_socials = false
+  if settings.social_instagram_link != blank or settings.social_linkedin_link != blank or settings.social_facebook_link != blank or settings.social_x_link != blank or settings.social_youtube_link != blank or settings.social_tiktok_link != blank or settings.social_behance_link != blank or settings.social_dribbble_link != blank or settings.social_vimeo_link != blank
+    assign has_socials = true
+  endif
+-%}
+
+{%- if has_socials -%}
+  <ul class="social-icons {{ class }}" role="list">
+    {%- if settings.social_instagram_link != blank -%}
+      <li>
+        <a href="{{ settings.social_instagram_link }}" target="_blank" rel="noopener" class="social-icons__link">
+          <span class="visually-hidden">Instagram</span>
+          {% render 'icon', name: 'instagram' %}
+        </a>
+      </li>
+    {%- endif -%}
+    {%- if settings.social_linkedin_link != blank -%}
+      <li>
+        <a href="{{ settings.social_linkedin_link }}" target="_blank" rel="noopener" class="social-icons__link">
+          <span class="visually-hidden">LinkedIn</span>
+          {% render 'icon', name: 'linkedin' %}
+        </a>
+      </li>
+    {%- endif -%}
+    {%- if settings.social_facebook_link != blank -%}
+      <li>
+        <a href="{{ settings.social_facebook_link }}" target="_blank" rel="noopener" class="social-icons__link">
+          <span class="visually-hidden">Facebook</span>
+          {% render 'icon', name: 'facebook' %}
+        </a>
+      </li>
+    {%- endif -%}
+    {%- if settings.social_x_link != blank -%}
+      <li>
+        <a href="{{ settings.social_x_link }}" target="_blank" rel="noopener" class="social-icons__link">
+          <span class="visually-hidden">X</span>
+          {% render 'icon', name: 'x' %}
+        </a>
+      </li>
+    {%- endif -%}
+    {%- if settings.social_youtube_link != blank -%}
+      <li>
+        <a href="{{ settings.social_youtube_link }}" target="_blank" rel="noopener" class="social-icons__link">
+          <span class="visually-hidden">YouTube</span>
+          {% render 'icon', name: 'youtube' %}
+        </a>
+      </li>
+    {%- endif -%}
+    {%- if settings.social_tiktok_link != blank -%}
+      <li>
+        <a href="{{ settings.social_tiktok_link }}" target="_blank" rel="noopener" class="social-icons__link">
+          <span class="visually-hidden">TikTok</span>
+          {% render 'icon', name: 'tiktok' %}
+        </a>
+      </li>
+    {%- endif -%}
+    {%- if settings.social_behance_link != blank -%}
+      <li>
+        <a href="{{ settings.social_behance_link }}" target="_blank" rel="noopener" class="social-icons__link">
+          <span class="visually-hidden">Behance</span>
+          {% render 'icon', name: 'behance' %}
+        </a>
+      </li>
+    {%- endif -%}
+    {%- if settings.social_dribbble_link != blank -%}
+      <li>
+        <a href="{{ settings.social_dribbble_link }}" target="_blank" rel="noopener" class="social-icons__link">
+          <span class="visually-hidden">Dribbble</span>
+          {% render 'icon', name: 'dribbble' %}
+        </a>
+      </li>
+    {%- endif -%}
+    {%- if settings.social_vimeo_link != blank -%}
+      <li>
+        <a href="{{ settings.social_vimeo_link }}" target="_blank" rel="noopener" class="social-icons__link">
+          <span class="visually-hidden">Vimeo</span>
+          {% render 'icon', name: 'vimeo' %}
+        </a>
+      </li>
+    {%- endif -%}
+  </ul>
+{%- endif -%}
+
+{% stylesheet %}
+  .social-icons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.8rem;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .social-icons__link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 4rem;
+    height: 4rem;
+    border: 0.1rem solid rgba(var(--color-foreground), 0.3);
+    border-radius: 50%;
+    color: rgb(var(--color-foreground));
+    transition: background-color 0.25s ease, color 0.25s ease;
+  }
+
+  .social-icons__link:hover {
+    background: rgb(var(--color-foreground));
+    color: rgb(var(--color-background));
+  }
+
+  .social-icons__link .icon {
+    width: 1.6rem;
+    height: 1.6rem;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .social-icons__link {
+      transition: none;
+    }
+  }
+{% endstylesheet %}

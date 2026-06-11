@@ -1,0 +1,128 @@
+{% doc %}
+  Video block: Shopify-hosted video (autoplay loop or with controls)
+  or external YouTube/Vimeo embed loaded on demand.
+{% enddoc %}
+
+<div class="block-video block-video--{{ block.settings.width }} reveal" {{ block.shopify_attributes }}>
+  <div class="block-video__frame">
+    {%- if block.settings.video != blank -%}
+      {%- if block.settings.autoplay -%}
+        {{ block.settings.video | video_tag: autoplay: true, loop: true, muted: true, controls: false, playsinline: true, preload: 'metadata' }}
+      {%- else -%}
+        {{ block.settings.video | video_tag: controls: true, preload: 'metadata' }}
+      {%- endif -%}
+    {%- elsif block.settings.video_url != blank -%}
+      {%- if block.settings.video_url.type == 'youtube' -%}
+        <iframe
+          src="https://www.youtube-nocookie.com/embed/{{ block.settings.video_url.id }}"
+          class="block-video__iframe"
+          allow="autoplay; encrypted-media"
+          allowfullscreen
+          loading="lazy"
+          title="{{ block.settings.description | default: 'YouTube' | escape }}"
+        ></iframe>
+      {%- elsif block.settings.video_url.type == 'vimeo' -%}
+        <iframe
+          src="https://player.vimeo.com/video/{{ block.settings.video_url.id }}?dnt=1"
+          class="block-video__iframe"
+          allow="autoplay; encrypted-media"
+          allowfullscreen
+          loading="lazy"
+          title="{{ block.settings.description | default: 'Vimeo' | escape }}"
+        ></iframe>
+      {%- endif -%}
+    {%- else -%}
+      <div class="placeholder-media block-video__placeholder">
+        {% render 'icon', name: 'play' %}
+      </div>
+    {%- endif -%}
+  </div>
+</div>
+
+{% stylesheet %}
+  .block-video--full {
+    grid-column: 1 / -1;
+  }
+
+  .block-video__frame {
+    position: relative;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    border-radius: var(--style-border-radius-cards);
+    background: rgba(var(--color-foreground), 0.06);
+  }
+
+  .block-video--full .block-video__frame {
+    border-radius: 0;
+  }
+
+  .block-video__frame video,
+  .block-video__iframe {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border: 0;
+  }
+
+  .block-video__placeholder {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .block-video__placeholder .icon {
+    width: 6rem;
+    height: 6rem;
+    opacity: 0.4;
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "t:blocks.video",
+  "settings": [
+    {
+      "type": "video",
+      "id": "video",
+      "label": "t:labels.video"
+    },
+    {
+      "type": "video_url",
+      "id": "video_url",
+      "label": "t:labels.video_url",
+      "accept": ["youtube", "vimeo"],
+      "info": "t:info.video_url"
+    },
+    {
+      "type": "checkbox",
+      "id": "autoplay",
+      "label": "t:labels.video_autoplay",
+      "info": "t:info.video_autoplay",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "description",
+      "label": "t:labels.video_description"
+    },
+    {
+      "type": "select",
+      "id": "width",
+      "label": "t:labels.width",
+      "options": [
+        { "value": "content", "label": "t:options.width.normal" },
+        { "value": "full", "label": "t:options.width.full" }
+      ],
+      "default": "content"
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:blocks.video",
+      "category": "t:categories.basic"
+    }
+  ]
+}
+{% endschema %}

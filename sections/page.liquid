@@ -1,17 +1,115 @@
 {% comment %}
-  This section is used in the page template to render store pages like About us
-  or Contact us.
-
-  https://shopify.dev/docs/storefronts/themes/architecture/templates/page
+  Main page section: renders store pages including legal pages
+  (Impressum, Datenschutz, AGB / privacy, terms). The narrow width
+  option gives long-form legal text a comfortable reading measure.
 {% endcomment %}
 
-<h1>{{ page.title }}</h1>
+<div
+  class="main-page color-{{ section.settings.color_scheme.id }}"
+  style="--band-pt: {{ section.settings.padding_top }}px; --band-pb: {{ section.settings.padding_bottom }}px;"
+>
+  <div class="main-page__inner main-page__inner--{{ section.settings.width }}">
+    {%- if section.settings.show_title -%}
+      <header class="main-page__header">
+        <h1 class="main-page__title h1">{{ page.title }}</h1>
+      </header>
+    {%- endif -%}
 
-{{ page.content }}
+    <div class="main-page__content prose">
+      {{ page.content }}
+    </div>
+  </div>
+</div>
+
+{% stylesheet %}
+  .main-page {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: var(--content-grid);
+    padding-top: var(--band-pt, 6.4rem);
+    padding-bottom: var(--band-pb, 6.4rem);
+  }
+
+  .main-page > * {
+    grid-column: 2;
+  }
+
+  .main-page__inner--narrow {
+    max-width: 78rem;
+  }
+
+  .main-page__header {
+    margin-bottom: clamp(2.4rem, 4vw, 4.8rem);
+    padding-bottom: clamp(1.6rem, 3vw, 3.2rem);
+    border-bottom: 0.1rem solid rgba(var(--color-foreground), 0.18);
+  }
+
+  .main-page__content {
+    line-height: 1.7;
+  }
+
+  .main-page__content h2 {
+    font-size: calc(clamp(2rem, 2.6vw, 2.8rem) * var(--heading-scale));
+  }
+
+  .main-page__content h3 {
+    font-size: calc(clamp(1.8rem, 2.2vw, 2.2rem) * var(--heading-scale));
+  }
+
+  @media screen and (max-width: 749px) {
+    .main-page {
+      padding-top: max(3.2rem, calc(var(--band-pt, 0px) * 0.7));
+      padding-bottom: max(3.2rem, calc(var(--band-pb, 0px) * 0.7));
+    }
+  }
+{% endstylesheet %}
 
 {% schema %}
 {
   "name": "t:general.page",
-  "settings": []
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "show_title",
+      "label": "t:labels.show_title",
+      "default": true
+    },
+    {
+      "type": "select",
+      "id": "width",
+      "label": "t:labels.width",
+      "options": [
+        { "value": "narrow", "label": "t:options.width.narrow" },
+        { "value": "normal", "label": "t:options.width.normal" }
+      ],
+      "default": "normal"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "t:labels.color_scheme",
+      "default": "scheme-1"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 160,
+      "step": 8,
+      "unit": "px",
+      "label": "t:labels.padding_top",
+      "default": 80
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 160,
+      "step": 8,
+      "unit": "px",
+      "label": "t:labels.padding_bottom",
+      "default": 80
+    }
+  ]
 }
 {% endschema %}

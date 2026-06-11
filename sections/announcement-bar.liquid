@@ -1,0 +1,114 @@
+<div class="announcement color-{{ section.settings.color_scheme.id }}">
+  {%- if section.settings.marquee -%}
+    <div class="announcement__viewport" aria-label="{{ section.settings.text | strip_html | escape }}">
+      <div class="marquee-track" style="--marquee-duration: {{ 70 | minus: section.settings.speed }}s; --marquee-gap: 4rem;">
+        {%- for i in (1..6) -%}
+          <span class="announcement__item" {% if i > 1 %}aria-hidden="true"{% endif %}>
+            {%- if section.settings.link != blank -%}
+              <a class="announcement__link" href="{{ section.settings.link }}">{{ section.settings.text }}</a>
+            {%- else -%}
+              {{ section.settings.text }}
+            {%- endif -%}
+            <span class="announcement__sep" aria-hidden="true">{% render 'icon', name: 'asterisk' %}</span>
+          </span>
+        {%- endfor -%}
+      </div>
+    </div>
+  {%- else -%}
+    <p class="announcement__static">
+      {%- if section.settings.link != blank -%}
+        <a class="announcement__link" href="{{ section.settings.link }}">{{ section.settings.text }}</a>
+      {%- else -%}
+        {{ section.settings.text }}
+      {%- endif -%}
+    </p>
+  {%- endif -%}
+</div>
+
+{% stylesheet %}
+  .announcement {
+    grid-column: 1 / -1;
+    padding: 0.8rem var(--page-margin);
+    font-family: var(--font-accent--family);
+    font-size: 1.2rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    overflow: hidden;
+  }
+
+  .announcement__viewport {
+    overflow: hidden;
+    margin: 0 calc(-1 * var(--page-margin));
+  }
+
+  .announcement__item {
+    display: inline-flex;
+    align-items: center;
+    gap: 4rem;
+    white-space: nowrap;
+  }
+
+  .announcement__sep .icon {
+    width: 1rem;
+    height: 1rem;
+  }
+
+  .announcement__static {
+    margin: 0;
+    text-align: center;
+  }
+
+  .announcement__link {
+    color: rgb(var(--color-foreground));
+    text-decoration: none;
+  }
+
+  .announcement__link:hover {
+    text-decoration: underline;
+    text-underline-offset: 0.3rem;
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "t:sections.announcement",
+  "enabled_on": {
+    "groups": ["header"]
+  },
+  "settings": [
+    {
+      "type": "inline_richtext",
+      "id": "text",
+      "label": "t:labels.text",
+      "default": "t:defaults.announcement_text"
+    },
+    {
+      "type": "url",
+      "id": "link",
+      "label": "t:labels.link"
+    },
+    {
+      "type": "checkbox",
+      "id": "marquee",
+      "label": "t:labels.marquee_mode",
+      "default": true
+    },
+    {
+      "type": "range",
+      "id": "speed",
+      "min": 10,
+      "max": 60,
+      "step": 5,
+      "label": "t:labels.speed",
+      "default": 30,
+      "visible_if": "{{ section.settings.marquee }}"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "t:labels.color_scheme",
+      "default": "scheme-2"
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,98 @@
+{% comment %}
+  Complete "Services" page composition: intro hero, numbered services
+  accordion, process, productized offers and FAQ plus CTA.
+{% endcomment %}
+
+{% content_for 'blocks' %}
+
+{% schema %}
+{
+  "name": "t:sections.services_page",
+  "blocks": [{ "type": "@theme" }],
+  "settings": [],
+  "disabled_on": {
+    "groups": ["header", "footer"]
+  },
+  "presets": [
+    {
+      "name": "t:sections.services_page",
+      "category": "t:categories.pages",
+      "blocks": [
+        {
+          "type": "hero",
+          "settings": {
+            "layout": "statement",
+            "full_height": false,
+            "status_text": "",
+            "eyebrow": "t:defaults.services_eyebrow",
+            "heading": "t:defaults.services_page_heading",
+            "text": "t:defaults.services_page_text",
+            "button_label": "",
+            "button_label_2": "",
+            "show_scroll_hint": false,
+            "color_scheme": "scheme-1",
+            "padding_top": 96,
+            "padding_bottom": 96
+          }
+        },
+        {
+          "type": "services",
+          "settings": {
+            "index": "01",
+            "eyebrow": "t:defaults.services_eyebrow",
+            "heading": "t:defaults.services_heading",
+            "color_scheme": "scheme-1"
+          },
+          "blocks": [
+            { "type": "_service", "settings": { "title": "t:defaults.service_1_title", "description": "t:defaults.service_text", "tags": "t:defaults.service_1_tags" } },
+            { "type": "_service", "settings": { "title": "t:defaults.service_2_title", "description": "t:defaults.service_text", "tags": "t:defaults.service_2_tags" } },
+            { "type": "_service", "settings": { "title": "t:defaults.service_3_title", "description": "t:defaults.service_text", "tags": "t:defaults.service_3_tags" } },
+            { "type": "_service", "settings": { "title": "t:defaults.service_4_title", "description": "t:defaults.service_text", "tags": "t:defaults.service_4_tags" } }
+          ]
+        },
+        {
+          "type": "process",
+          "settings": {
+            "index": "02",
+            "layout": "horizontal",
+            "color_scheme": "scheme-2"
+          },
+          "blocks": [
+            { "type": "_process-step", "settings": { "title": "t:defaults.step_1_title", "text": "t:defaults.step_1_text", "tag": "t:defaults.step_1_tag" } },
+            { "type": "_process-step", "settings": { "title": "t:defaults.step_2_title", "text": "t:defaults.step_2_text", "tag": "t:defaults.step_2_tag" } },
+            { "type": "_process-step", "settings": { "title": "t:defaults.step_3_title", "text": "t:defaults.step_3_text", "tag": "t:defaults.step_3_tag" } },
+            { "type": "_process-step", "settings": { "title": "t:defaults.step_4_title", "text": "t:defaults.step_4_text", "tag": "t:defaults.step_4_tag" } }
+          ]
+        },
+        {
+          "type": "featured-products",
+          "settings": {
+            "index": "03",
+            "color_scheme": "scheme-1"
+          }
+        },
+        {
+          "type": "faq",
+          "settings": {
+            "index": "04",
+            "color_scheme": "scheme-4"
+          },
+          "blocks": [
+            { "type": "_faq-item", "settings": { "question": "t:defaults.faq_1_q", "answer": "t:defaults.faq_a" } },
+            { "type": "_faq-item", "settings": { "question": "t:defaults.faq_2_q", "answer": "t:defaults.faq_a" } },
+            { "type": "_faq-item", "settings": { "question": "t:defaults.faq_3_q", "answer": "t:defaults.faq_a" } },
+            { "type": "_faq-item", "settings": { "question": "t:defaults.faq_4_q", "answer": "t:defaults.faq_a" } }
+          ]
+        },
+        {
+          "type": "cta",
+          "settings": {
+            "index": "05",
+            "color_scheme": "scheme-2"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

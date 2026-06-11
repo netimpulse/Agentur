@@ -1,0 +1,117 @@
+{% doc %}
+  Standalone display heading with optional eyebrow and index marker.
+  em-words render as outlined text.
+{% enddoc %}
+
+<div
+  class="block-heading-el block-heading-el--{{ block.settings.alignment }} reveal"
+  {{ block.shopify_attributes }}
+>
+  {%- if block.settings.eyebrow != blank -%}
+    <p class="eyebrow">
+      {%- if block.settings.index != blank and settings.headings_index -%}
+        <span class="eyebrow__index">({{ block.settings.index }})</span>
+      {%- endif -%}
+      {{ block.settings.eyebrow }}
+    </p>
+  {%- endif -%}
+
+  {%- if block.settings.heading != blank -%}
+    <{{ block.settings.heading_tag }} class="block-heading-el__title {{ block.settings.size }}">
+      {{- block.settings.heading -}}
+    </{{ block.settings.heading_tag }}>
+  {%- endif -%}
+</div>
+
+{% stylesheet %}
+  .block-heading-el {
+    display: flex;
+    flex-direction: column;
+    gap: 1.6rem;
+  }
+
+  .block-heading-el--center {
+    align-items: center;
+    text-align: center;
+  }
+
+  .block-heading-el--right {
+    align-items: flex-end;
+    text-align: right;
+  }
+
+  .block-heading-el__title em {
+    font-style: normal;
+    color: transparent;
+    -webkit-text-stroke: 0.12rem rgb(var(--color-foreground));
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "t:blocks.heading",
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "t:labels.eyebrow"
+    },
+    {
+      "type": "text",
+      "id": "index",
+      "label": "t:labels.index",
+      "info": "t:info.index"
+    },
+    {
+      "type": "inline_richtext",
+      "id": "heading",
+      "label": "t:labels.heading",
+      "info": "t:info.heading_em",
+      "default": "t:defaults.heading"
+    },
+    {
+      "type": "select",
+      "id": "size",
+      "label": "t:labels.size",
+      "options": [
+        { "value": "h0", "label": "t:options.heading_size.display" },
+        { "value": "h1", "label": "t:options.heading_size.xl" },
+        { "value": "h2", "label": "t:options.heading_size.l" },
+        { "value": "h3", "label": "t:options.heading_size.m" },
+        { "value": "h4", "label": "t:options.heading_size.s" }
+      ],
+      "default": "h2"
+    },
+    {
+      "type": "select",
+      "id": "heading_tag",
+      "label": "t:labels.heading_tag",
+      "info": "t:info.heading_tag",
+      "options": [
+        { "value": "h1", "label": "H1" },
+        { "value": "h2", "label": "H2" },
+        { "value": "h3", "label": "H3" },
+        { "value": "p", "label": "t:options.heading_tag.paragraph" }
+      ],
+      "default": "h2"
+    },
+    {
+      "type": "select",
+      "id": "alignment",
+      "label": "t:labels.alignment",
+      "options": [
+        { "value": "left", "label": "t:options.alignment.left" },
+        { "value": "center", "label": "t:options.alignment.center" },
+        { "value": "right", "label": "t:options.alignment.right" }
+      ],
+      "default": "left"
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:blocks.heading",
+      "category": "t:categories.basic"
+    }
+  ]
+}
+{% endschema %}

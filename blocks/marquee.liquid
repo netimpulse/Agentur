@@ -1,0 +1,208 @@
+{% doc %}
+  Scrolling text band (marquee). Items are separated by line breaks in the
+  textarea setting and joined with a separator icon. The track is rendered
+  twice for a seamless CSS-only loop; it pauses on hover and is disabled
+  for prefers-reduced-motion.
+{% enddoc %}
+
+{%- liquid
+  assign items = block.settings.items | newline_to_br | split: '<br />'
+  assign duration = 70 | minus: block.settings.speed
+-%}
+
+<div
+  class="band block-marquee color-{{ block.settings.color_scheme.id }} block-marquee--{{ block.settings.size }} {% if block.settings.show_borders %}block-marquee--bordered{% endif %}"
+  style="--band-pt: {{ block.settings.padding_top }}px; --band-pb: {{ block.settings.padding_bottom }}px;"
+  {{ block.shopify_attributes }}
+>
+  <div class="block-marquee__viewport bleed">
+    <div
+      class="marquee-track"
+      style="--marquee-duration: {{ duration }}s;"
+    >
+      {%- for i in (1..2) -%}
+        <div class="block-marquee__group" {% if i == 2 %}aria-hidden="true"{% endif %}>
+          {%- for item in items -%}
+            {%- liquid
+              assign item_stripped = item | strip
+              assign odd_item = forloop.index0 | modulo: 2
+            -%}
+            {%- if item_stripped != blank -%}
+              <span class="block-marquee__item {% if block.settings.outline_alternate and odd_item == 1 %}block-marquee__item--outline{% endif %}">
+                {{- item_stripped -}}
+              </span>
+              <span class="block-marquee__sep" aria-hidden="true">
+                {%- render 'icon', name: block.settings.separator -%}
+              </span>
+            {%- endif -%}
+          {%- endfor -%}
+        </div>
+      {%- endfor -%}
+    </div>
+  </div>
+</div>
+
+{% stylesheet %}
+  .block-marquee__viewport {
+    overflow: hidden;
+  }
+
+  .block-marquee--bordered .block-marquee__viewport {
+    border-top: 0.1rem solid rgba(var(--color-foreground), 0.18);
+    border-bottom: 0.1rem solid rgba(var(--color-foreground), 0.18);
+  }
+
+  .block-marquee .marquee-track {
+    align-items: center;
+    gap: 0;
+  }
+
+  .block-marquee__group {
+    display: flex;
+    align-items: center;
+    flex: none;
+  }
+
+  .block-marquee__item {
+    font-family: var(--font-display--family);
+    font-weight: var(--font-display--weight);
+    text-transform: var(--heading-transform);
+    letter-spacing: var(--heading-letter-spacing);
+    white-space: nowrap;
+    line-height: 1.4;
+    padding: 0.4rem 0;
+  }
+
+  .block-marquee__item--outline {
+    color: transparent;
+    -webkit-text-stroke: 0.1rem rgb(var(--color-foreground));
+  }
+
+  .block-marquee--small .block-marquee__item {
+    font-size: clamp(1.6rem, 2vw, 2.4rem);
+  }
+
+  .block-marquee--medium .block-marquee__item {
+    font-size: clamp(2.4rem, 4vw, 4.8rem);
+  }
+
+  .block-marquee--large .block-marquee__item {
+    font-size: clamp(3.6rem, 7vw, 9rem);
+  }
+
+  .block-marquee__sep {
+    display: inline-flex;
+    margin: 0 clamp(1.6rem, 3vw, 3.2rem);
+    opacity: 0.7;
+  }
+
+  .block-marquee--small .block-marquee__sep .icon {
+    width: 1.2rem;
+    height: 1.2rem;
+  }
+
+  .block-marquee--medium .block-marquee__sep .icon {
+    width: 2rem;
+    height: 2rem;
+  }
+
+  .block-marquee--large .block-marquee__sep .icon {
+    width: 3rem;
+    height: 3rem;
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "t:blocks.marquee",
+  "settings": [
+    {
+      "type": "textarea",
+      "id": "items",
+      "label": "t:labels.marquee_items",
+      "info": "t:info.marquee_items",
+      "default": "t:defaults.marquee_items"
+    },
+    {
+      "type": "select",
+      "id": "size",
+      "label": "t:labels.size",
+      "options": [
+        { "value": "small", "label": "t:options.size.small" },
+        { "value": "medium", "label": "t:options.size.medium" },
+        { "value": "large", "label": "t:options.size.large" }
+      ],
+      "default": "medium"
+    },
+    {
+      "type": "select",
+      "id": "separator",
+      "label": "t:labels.separator",
+      "options": [
+        { "value": "asterisk", "label": "t:options.separator.asterisk" },
+        { "value": "star", "label": "t:options.separator.star" },
+        { "value": "arrow-right", "label": "t:options.separator.arrow" },
+        { "value": "plus", "label": "t:options.separator.plus" }
+      ],
+      "default": "asterisk"
+    },
+    {
+      "type": "range",
+      "id": "speed",
+      "min": 10,
+      "max": 60,
+      "step": 5,
+      "label": "t:labels.speed",
+      "default": 40
+    },
+    {
+      "type": "checkbox",
+      "id": "outline_alternate",
+      "label": "t:labels.outline_alternate",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_borders",
+      "label": "t:labels.show_borders",
+      "default": true
+    },
+    {
+      "type": "header",
+      "content": "t:general.style"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "t:labels.color_scheme",
+      "default": "scheme-1"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 160,
+      "step": 8,
+      "unit": "px",
+      "label": "t:labels.padding_top",
+      "default": 24
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 160,
+      "step": 8,
+      "unit": "px",
+      "label": "t:labels.padding_bottom",
+      "default": 24
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:blocks.marquee",
+      "category": "t:categories.agency"
+    }
+  ]
+}
+{% endschema %}

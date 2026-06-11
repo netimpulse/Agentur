@@ -1,0 +1,82 @@
+{% doc %}
+  Single KPI cell inside the stats block. The numeric part animates
+  via the count-up custom element (disabled for reduced motion).
+{% enddoc %}
+
+<div class="stat-cell reveal" role="listitem" {{ block.shopify_attributes }}>
+  <p class="stat-cell__value">
+    {%- if block.settings.prefix != blank -%}
+      <span class="stat-cell__affix">{{ block.settings.prefix }}</span>
+    {%- endif -%}
+    <count-up data-value="{{ block.settings.value | strip }}">{{ block.settings.value }}</count-up>
+    {%- if block.settings.suffix != blank -%}
+      <span class="stat-cell__affix">{{ block.settings.suffix }}</span>
+    {%- endif -%}
+  </p>
+  {%- if block.settings.label != blank -%}
+    <p class="stat-cell__label meta-value">{{ block.settings.label }}</p>
+  {%- endif -%}
+</div>
+
+{% stylesheet %}
+  .stat-cell {
+    display: flex;
+    flex-direction: column;
+    gap: 1.2rem;
+    padding: clamp(2.4rem, 3vw, 4rem) clamp(1.6rem, 2vw, 3.2rem);
+    border-right: 0.1rem solid rgba(var(--color-foreground), 0.18);
+    border-bottom: 0.1rem solid rgba(var(--color-foreground), 0.18);
+  }
+
+  .stat-cell__value {
+    margin: 0;
+    font-family: var(--font-display--family);
+    font-weight: var(--font-display--weight);
+    font-size: calc(clamp(4rem, 6vw, 8rem) * var(--heading-scale));
+    line-height: 1;
+    font-variant-numeric: tabular-nums;
+    display: flex;
+    align-items: baseline;
+  }
+
+  .stat-cell__affix {
+    opacity: 0.6;
+  }
+
+  .stat-cell__label {
+    margin: 0;
+    opacity: 0.7;
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "t:blocks.stat",
+  "settings": [
+    {
+      "type": "text",
+      "id": "value",
+      "label": "t:labels.stat_value",
+      "info": "t:info.stat_value",
+      "default": "100"
+    },
+    {
+      "type": "text",
+      "id": "prefix",
+      "label": "t:labels.stat_prefix"
+    },
+    {
+      "type": "text",
+      "id": "suffix",
+      "label": "t:labels.stat_suffix",
+      "default": "+"
+    },
+    {
+      "type": "text",
+      "id": "label",
+      "label": "t:labels.label",
+      "default": "t:defaults.stat_1_label"
+    }
+  ]
+}
+{% endschema %}

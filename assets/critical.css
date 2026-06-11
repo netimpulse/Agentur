@@ -1,6 +1,11 @@
-/** Critical CSS for the theme. This file is included on every page. */
+/**
+ * Kontur — critical CSS, included on every page.
+ * Design tokens live in snippets/css-variables.liquid.
+ */
 
-/* Reset styles inspired by https://www.joshwcomeau.com/css/custom-css-reset/ */
+/* ------------------------------------------------------------------
+ * Reset
+ * ------------------------------------------------------------------ */
 * {
   box-sizing: border-box;
   margin: 0;
@@ -11,6 +16,10 @@ body {
   flex-direction: column;
   margin: 0;
   min-height: 100svh;
+}
+
+html {
+  scroll-behavior: smooth;
 }
 
 html:has(dialog[scroll-lock][open], details[scroll-lock][open]) {
@@ -31,22 +40,12 @@ input,
 textarea,
 select {
   font: inherit;
-  border-radius: var(--style-border-radius-inputs);
-}
-
-select {
-  background-color: var(--color-background);
-  color: currentcolor;
-}
-
-dialog {
-  background-color: var(--color-background);
-  color: var(--color-foreground);
 }
 
 p {
   text-wrap: pretty;
 }
+
 p,
 h1,
 h2,
@@ -71,26 +70,112 @@ p:empty {
   margin-block-end: 0;
 }
 
-/** Theme styles below */
+/* ------------------------------------------------------------------
+ * Base
+ * ------------------------------------------------------------------ */
 body {
   font-family: var(--font-primary--family);
-  background-color: var(--color-background);
-  color: var(--color-foreground);
+  font-style: var(--font-primary--style);
+  font-weight: var(--font-primary--weight);
+  font-size: 1.6rem;
+  line-height: 1.6;
+  background-color: rgb(var(--color-background));
+  color: rgb(var(--color-foreground));
+  -webkit-font-smoothing: antialiased;
 }
 
-/** Section layout utilities */
+html {
+  font-size: 62.5%;
+}
 
-/**
- * Setup a grid that enables both full-width and constrained layouts
- * depending on the class of the child elements.
+:root {
+  --header-height: 7.2rem;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+.h0,
+.h1,
+.h2,
+.h3,
+.h4,
+.h5 {
+  font-family: var(--font-display--family);
+  font-style: var(--font-display--style);
+  font-weight: var(--font-display--weight);
+  text-transform: var(--heading-transform);
+  letter-spacing: var(--heading-letter-spacing);
+  line-height: 1.05;
+  margin: 0;
+}
+
+.h0 {
+  font-size: calc(clamp(4rem, 9.5vw, 12rem) * var(--heading-scale));
+  line-height: 0.95;
+}
+
+h1,
+.h1 {
+  font-size: calc(clamp(3.4rem, 6.5vw, 8rem) * var(--heading-scale));
+  line-height: 1;
+}
+
+h2,
+.h2 {
+  font-size: calc(clamp(2.8rem, 4.5vw, 5.6rem) * var(--heading-scale));
+}
+
+h3,
+.h3 {
+  font-size: calc(clamp(2.2rem, 3vw, 3.6rem) * var(--heading-scale));
+}
+
+h4,
+.h4 {
+  font-size: calc(clamp(1.8rem, 2.2vw, 2.4rem) * var(--heading-scale));
+  line-height: 1.2;
+}
+
+h5,
+.h5 {
+  font-size: calc(1.6rem * var(--heading-scale));
+  line-height: 1.3;
+}
+
+h6,
+.h6 {
+  font-size: calc(1.4rem * var(--heading-scale));
+  line-height: 1.3;
+}
+
+a {
+  color: rgb(var(--color-link, var(--color-foreground)));
+  text-underline-offset: 0.3rem;
+  text-decoration-thickness: 0.1rem;
+}
+
+::selection {
+  background: rgb(var(--color-foreground));
+  color: rgb(var(--color-background));
+}
+
+:focus-visible {
+  outline: 0.2rem solid rgb(var(--color-foreground));
+  outline-offset: 0.3rem;
+}
+
+/* ------------------------------------------------------------------
+ * Section layout grid (Skeleton pattern)
  *
- * By default, a minimum content margin is set on the left and right
- * sides of the section and the content is centered in the viewport to
- * not exceed the maximum page width.
- *
- * When a child element is given the `full-width` class, it will span
- * the entire viewport.
- */
+ * Every .shopify-section is a 3-column grid: margin | content | margin.
+ * Children default to the centered content column; the .bleed utility
+ * spans the full viewport. Full-bleed children re-establish the same
+ * grid via .band so their inner content stays aligned.
+ * ------------------------------------------------------------------ */
 .shopify-section {
   --content-width: min(
     calc(var(--page-width) - var(--page-margin) * 2),
@@ -99,19 +184,542 @@ body {
   --content-margin: minmax(var(--page-margin), 1fr);
   --content-grid: var(--content-margin) var(--content-width) var(--content-margin);
 
-  /* This is required to make <img> elements work as background images */
   position: relative;
   grid-template-columns: var(--content-grid);
   display: grid;
   width: 100%;
 }
 
-/* Child elements, by default, are constrained to the central column of the grid. */
 .shopify-section > * {
   grid-column: 2;
 }
 
-/* Child elements that use the full-width utility class span the entire viewport. */
 .shopify-section > .full-width {
   grid-column: 1 / -1;
+}
+
+/* A band is a full-bleed color block that keeps its content aligned
+ * to the page grid. Used as root element by content blocks. */
+.band {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: var(--content-grid);
+  background: var(--gradient-background, rgb(var(--color-background)));
+  color: rgb(var(--color-foreground));
+  padding-top: var(--band-pt, 0);
+  padding-bottom: var(--band-pb, 0);
+}
+
+.band > * {
+  grid-column: 2;
+  min-width: 0;
+}
+
+.band > .bleed {
+  grid-column: 1 / -1;
+}
+
+@media screen and (max-width: 749px) {
+  .band {
+    padding-top: max(2.4rem, calc(var(--band-pt, 0px) * 0.7));
+    padding-bottom: max(2.4rem, calc(var(--band-pb, 0px) * 0.7));
+  }
+
+  .band[style*='--band-pt: 0px'] {
+    padding-top: 0;
+  }
+
+  .band[style*='--band-pb: 0px'] {
+    padding-bottom: 0;
+  }
+}
+
+/* Hairline borders — the structural signature of the theme. */
+.hairline {
+  border-top: 0.1rem solid rgba(var(--color-foreground), 0.18);
+}
+
+/* ------------------------------------------------------------------
+ * Eyebrow / kicker — small uppercase label with index number
+ * ------------------------------------------------------------------ */
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 1rem;
+  font-size: 1.2rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  font-family: var(--font-accent--family);
+  font-weight: var(--font-accent--weight);
+}
+
+.eyebrow::before {
+  content: '';
+  width: 0.8rem;
+  height: 0.8rem;
+  background: currentcolor;
+  flex: none;
+}
+
+.eyebrow__index {
+  opacity: 0.55;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ------------------------------------------------------------------
+ * Buttons
+ * ------------------------------------------------------------------ */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  padding: 1.4rem 2.6rem;
+  border: 0.1rem solid transparent;
+  border-radius: var(--style-border-radius-buttons);
+  font-family: var(--font-accent--family);
+  font-size: 1.3rem;
+  font-weight: var(--font-accent--weight);
+  letter-spacing: 0.06em;
+  text-transform: var(--button-transform);
+  text-decoration: none;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+  transition: color 0.25s ease, background-color 0.25s ease, border-color 0.25s ease;
+}
+
+.btn .icon {
+  width: 1.4rem;
+  height: 1.4rem;
+  flex: none;
+  transition: transform 0.25s ease;
+}
+
+.btn:hover .icon {
+  transform: translate(0.3rem, -0.3rem);
+}
+
+.btn--primary {
+  background: rgb(var(--color-button));
+  color: rgb(var(--color-button-label));
+  border-color: rgb(var(--color-button));
+}
+
+.btn--primary:hover {
+  background: transparent;
+  color: rgb(var(--color-foreground));
+  border-color: rgb(var(--color-foreground));
+}
+
+.btn--secondary {
+  background: transparent;
+  color: rgb(var(--color-foreground));
+  border-color: rgba(var(--color-foreground), 0.4);
+}
+
+.btn--secondary:hover {
+  border-color: rgb(var(--color-foreground));
+  background: rgb(var(--color-foreground));
+  color: rgb(var(--color-background));
+}
+
+.btn--link {
+  padding: 0.4rem 0;
+  border: none;
+  background: none;
+  color: rgb(var(--color-foreground));
+  border-radius: 0;
+  border-bottom: 0.1rem solid currentcolor;
+}
+
+.btn--link:hover .icon {
+  transform: translate(0.3rem, -0.3rem);
+}
+
+.btn[disabled],
+.btn[aria-disabled='true'] {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* ------------------------------------------------------------------
+ * Forms
+ * ------------------------------------------------------------------ */
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.field__label {
+  font-size: 1.2rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.field__input,
+input[type='text'],
+input[type='email'],
+input[type='tel'],
+input[type='password'],
+input[type='number'],
+input[type='search'],
+textarea,
+select {
+  width: 100%;
+  padding: 1.2rem 1.4rem;
+  background: transparent;
+  border: 0.1rem solid rgba(var(--color-foreground), 0.35);
+  border-radius: var(--style-border-radius-inputs);
+  color: rgb(var(--color-foreground));
+  font-size: 1.5rem;
+}
+
+.field__input:focus,
+textarea:focus,
+select:focus {
+  border-color: rgb(var(--color-foreground));
+  outline: none;
+}
+
+.field__input::placeholder,
+textarea::placeholder {
+  color: rgba(var(--color-foreground), 0.5);
+}
+
+select {
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 1.2rem center;
+  background-size: 1.4rem;
+  padding-right: 4rem;
+}
+
+.form__message {
+  padding: 1.2rem 1.4rem;
+  border: 0.1rem solid currentcolor;
+  font-size: 1.4rem;
+  margin-bottom: 1.6rem;
+}
+
+.form__message ul {
+  margin: 0.4rem 0 0;
+  padding-left: 1.8rem;
+}
+
+/* ------------------------------------------------------------------
+ * Utilities
+ * ------------------------------------------------------------------ */
+.visually-hidden {
+  position: absolute !important;
+  overflow: hidden;
+  width: 0.1rem;
+  height: 0.1rem;
+  margin: -0.1rem;
+  padding: 0;
+  border: 0;
+  clip: rect(0 0 0 0);
+  word-wrap: normal !important;
+}
+
+.skip-to-content-link {
+  position: absolute;
+  z-index: 9999;
+  top: 1rem;
+  left: 1rem;
+  padding: 1.2rem 2rem;
+  background: rgb(var(--color-foreground));
+  color: rgb(var(--color-background));
+  text-decoration: none;
+}
+
+.skip-to-content-link:not(:focus) {
+  position: absolute !important;
+  overflow: hidden;
+  width: 0.1rem;
+  height: 0.1rem;
+  margin: -0.1rem;
+  padding: 0;
+  border: 0;
+  clip: rect(0 0 0 0);
+}
+
+.pill {
+  display: inline-block;
+  padding: 0.4rem 1.2rem;
+  border: 0.1rem solid rgba(var(--color-foreground), 0.35);
+  border-radius: 10rem;
+  font-size: 1.2rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  font-family: var(--font-accent--family);
+}
+
+.meta-label {
+  font-family: var(--font-accent--family);
+  font-size: 1.2rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  opacity: 0.6;
+}
+
+.meta-value {
+  font-family: var(--font-accent--family);
+  font-size: 1.3rem;
+}
+
+.prose {
+  max-width: 72ch;
+}
+
+.prose > * + * {
+  margin-block-start: 1.6rem;
+}
+
+.prose :is(h2, h3, h4) {
+  margin-block-start: 3.2rem;
+}
+
+.prose img {
+  width: 100%;
+  height: auto;
+}
+
+.prose ul,
+.prose ol {
+  padding-left: 2rem;
+}
+
+.prose blockquote {
+  border-left: 0.2rem solid rgb(var(--color-foreground));
+  padding-left: 2rem;
+  font-size: 1.8rem;
+}
+
+.prose table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 1.4rem;
+}
+
+.prose table :is(td, th) {
+  border: 0.1rem solid rgba(var(--color-foreground), 0.25);
+  padding: 0.8rem 1.2rem;
+  text-align: left;
+}
+
+/* ------------------------------------------------------------------
+ * Scroll reveal — activated only when body[data-reveal] and JS present
+ * ------------------------------------------------------------------ */
+body[data-reveal] .reveal {
+  opacity: 0;
+  transform: translateY(2.4rem);
+}
+
+body[data-reveal] .reveal.is-revealed {
+  opacity: 1;
+  transform: none;
+  transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1), transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: var(--reveal-delay, 0s);
+}
+
+/* ------------------------------------------------------------------
+ * Marquee
+ * ------------------------------------------------------------------ */
+.marquee-track {
+  display: flex;
+  width: max-content;
+  gap: var(--marquee-gap, 4rem);
+  animation: marquee-scroll var(--marquee-duration, 30s) linear infinite;
+}
+
+.marquee-track:hover {
+  animation-play-state: paused;
+}
+
+@keyframes marquee-scroll {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* ------------------------------------------------------------------
+ * Grain overlay
+ * ------------------------------------------------------------------ */
+.grain-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  pointer-events: none;
+  opacity: 0.06;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 16rem 16rem;
+}
+
+/* ------------------------------------------------------------------
+ * Cursor-following hover preview (services / portfolio lists)
+ * ------------------------------------------------------------------ */
+.hover-preview {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 24rem;
+  aspect-ratio: 4 / 5;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 3;
+  opacity: 0;
+  transform: translate(var(--x, 0), var(--y, 0)) translate(2rem, -50%) scale(0.92) rotate(-2deg);
+  transition: opacity 0.25s ease, transform 0.18s ease-out;
+  border-radius: var(--style-border-radius-cards);
+}
+
+.hover-preview.is-visible {
+  opacity: 1;
+  transform: translate(var(--x, 0), var(--y, 0)) translate(2rem, -50%) scale(1) rotate(0deg);
+}
+
+.hover-preview img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.hover-preview img:not([src]) {
+  visibility: hidden;
+}
+
+@media (pointer: coarse), (prefers-reduced-motion: reduce) {
+  .hover-preview {
+    display: none;
+  }
+}
+
+/* ------------------------------------------------------------------
+ * Quantity stepper (product + cart)
+ * ------------------------------------------------------------------ */
+.quantity-stepper {
+  display: inline-flex;
+  align-items: stretch;
+  border: 0.1rem solid rgba(var(--color-foreground), 0.35);
+  border-radius: var(--style-border-radius-inputs);
+  width: fit-content;
+}
+
+.quantity-stepper button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 4.4rem;
+  background: none;
+  border: none;
+  color: rgb(var(--color-foreground));
+  cursor: pointer;
+}
+
+.quantity-stepper button .icon {
+  width: 1.4rem;
+  height: 1.4rem;
+}
+
+.quantity-stepper input {
+  width: 6.4rem;
+  text-align: center;
+  border: none;
+  border-left: 0.1rem solid rgba(var(--color-foreground), 0.35);
+  border-right: 0.1rem solid rgba(var(--color-foreground), 0.35);
+  border-radius: 0;
+  background: transparent;
+  color: rgb(var(--color-foreground));
+  padding: 1rem 0.4rem;
+  appearance: textfield;
+  -moz-appearance: textfield;
+}
+
+.quantity-stepper input::-webkit-outer-spin-button,
+.quantity-stepper input::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+/* ------------------------------------------------------------------
+ * Pagination
+ * ------------------------------------------------------------------ */
+.pagination {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 3.2rem 0 0;
+  font-variant-numeric: tabular-nums;
+}
+
+.pagination a,
+.pagination span {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 4rem;
+  height: 4rem;
+  padding: 0 1rem;
+  text-decoration: none;
+  border: 0.1rem solid transparent;
+  font-size: 1.4rem;
+}
+
+.pagination a:hover {
+  border-color: rgba(var(--color-foreground), 0.4);
+}
+
+.pagination [aria-current='page'] {
+  border-color: rgb(var(--color-foreground));
+}
+
+/* ------------------------------------------------------------------
+ * Media placeholders
+ * ------------------------------------------------------------------ */
+.placeholder-media {
+  width: 100%;
+  height: 100%;
+  background: rgba(var(--color-foreground), 0.08);
+}
+
+.placeholder-media svg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  fill: rgba(var(--color-foreground), 0.3);
+}
+
+/* ------------------------------------------------------------------
+ * Motion preferences
+ * ------------------------------------------------------------------ */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  body[data-reveal] .reveal {
+    opacity: 1;
+    transform: none;
+  }
+
+  .marquee-track {
+    animation: none;
+  }
 }

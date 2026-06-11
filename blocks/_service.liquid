@@ -1,0 +1,202 @@
+{% doc %}
+  Single service row inside the services block: numbered accordion row
+  with description, deliverable tags and optional link.
+{% enddoc %}
+
+{%- liquid
+  assign preview_url = ''
+  if block.settings.image != blank
+    assign preview_url = block.settings.image | image_url: width: 640
+  endif
+-%}
+
+<details
+  class="service-row"
+  data-hover-image="{{ preview_url }}"
+  role="listitem"
+  {{ block.shopify_attributes }}
+>
+  <summary class="service-row__summary">
+    <span class="service-row__index" aria-hidden="true"></span>
+    <span class="service-row__title h3">{{ block.settings.title }}</span>
+    <span class="service-row__toggle" aria-hidden="true">
+      {% render 'icon', name: 'plus', class: 'service-row__plus' %}
+      {% render 'icon', name: 'minus', class: 'service-row__minus' %}
+    </span>
+  </summary>
+
+  <div class="service-row__body">
+    <div class="service-row__description">
+      {{ block.settings.description }}
+
+      {%- if block.settings.link_label != blank -%}
+        <p class="service-row__link-wrap">
+          {% render 'button', label: block.settings.link_label, url: block.settings.link, style: 'link' %}
+        </p>
+      {%- endif -%}
+    </div>
+
+    {%- if block.settings.tags != blank -%}
+      <ul class="service-row__tags" role="list">
+        {%- assign tags = block.settings.tags | split: ',' -%}
+        {%- for tag in tags -%}
+          {%- assign tag_stripped = tag | strip -%}
+          {%- if tag_stripped != blank -%}
+            <li class="pill">{{ tag_stripped }}</li>
+          {%- endif -%}
+        {%- endfor -%}
+      </ul>
+    {%- endif -%}
+  </div>
+</details>
+
+{% stylesheet %}
+  .service-row {
+    border-bottom: 0.1rem solid rgba(var(--color-foreground), 0.18);
+    counter-increment: service;
+  }
+
+  .service-row__summary {
+    display: flex;
+    align-items: center;
+    gap: clamp(1.6rem, 3vw, 4rem);
+    padding: clamp(2rem, 3vw, 3.2rem) 0;
+    cursor: pointer;
+    list-style: none;
+    transition: padding-left 0.25s ease;
+  }
+
+  .service-row__summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .service-row__summary:hover {
+    padding-left: 1.2rem;
+  }
+
+  .service-row__index::before {
+    content: '(' counter(service, decimal-leading-zero) ')';
+    font-family: var(--font-accent--family);
+    font-size: 1.3rem;
+    opacity: 0.55;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .service-row__title {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .service-row__toggle {
+    flex: none;
+    display: inline-flex;
+  }
+
+  .service-row__toggle .icon {
+    width: 2rem;
+    height: 2rem;
+  }
+
+  .service-row[open] .service-row__plus {
+    display: none;
+  }
+
+  .service-row:not([open]) .service-row__minus {
+    display: none;
+  }
+
+  .service-row__body {
+    display: flex;
+    gap: clamp(2.4rem, 4vw, 6.4rem);
+    justify-content: space-between;
+    padding: 0 0 clamp(2.4rem, 3vw, 4rem);
+    max-width: 100rem;
+  }
+
+  .service-row__description {
+    max-width: 56ch;
+    font-size: 1.6rem;
+    line-height: 1.65;
+    opacity: 0.9;
+  }
+
+  .service-row__description > * + * {
+    margin-block-start: 1.2rem;
+  }
+
+  .service-row__link-wrap {
+    margin-top: 1.6rem;
+  }
+
+  .service-row__tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.8rem;
+    align-content: flex-start;
+    justify-content: flex-end;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    max-width: 32rem;
+  }
+
+  @media screen and (max-width: 749px) {
+    .service-row__body {
+      flex-direction: column;
+      gap: 1.6rem;
+    }
+
+    .service-row__tags {
+      justify-content: flex-start;
+      max-width: none;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .service-row__summary {
+      transition: none;
+    }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "t:blocks.service",
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "label": "t:labels.title",
+      "default": "t:defaults.service_1_title"
+    },
+    {
+      "type": "richtext",
+      "id": "description",
+      "label": "t:labels.description",
+      "default": "t:defaults.service_text"
+    },
+    {
+      "type": "text",
+      "id": "tags",
+      "label": "t:labels.tags",
+      "info": "t:info.tags_comma"
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "t:labels.hover_image",
+      "info": "t:info.hover_image"
+    },
+    {
+      "type": "text",
+      "id": "link_label",
+      "label": "t:labels.link_label"
+    },
+    {
+      "type": "url",
+      "id": "link",
+      "label": "t:labels.link"
+    }
+  ]
+}
+{% endschema %}

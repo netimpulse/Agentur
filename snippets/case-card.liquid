@@ -1,0 +1,176 @@
+{% doc %}
+  Renders a single portfolio / case study card. Used by the portfolio
+  block (blog and manual mode). In list layout the same markup collapses
+  into a hover-reveal row via CSS.
+
+  @param {string} title - Project title
+  @param {string} [url] - Link target
+  @param {image} [image] - Cover image
+  @param {string} [client] - Client name
+  @param {string} [tags_string] - Comma separated tags
+  @param {string} [meta] - Small meta text (e.g. year)
+  @param {boolean} [lazy] - Lazy-load the image (default true)
+
+  @example
+  {% render 'case-card', title: article.title, url: article.url, image: article.image %}
+{% enddoc %}
+
+{%- liquid
+  assign img_alt = image.alt | default: title | escape
+  assign loading = 'lazy'
+  if lazy == false
+    assign loading = 'eager'
+  endif
+  assign preview_url = ''
+  if image != blank
+    assign preview_url = image | image_url: width: 640
+  endif
+-%}
+
+<a
+  class="case-card"
+  {% if url != blank %}
+    href="{{ url }}"
+  {% endif %}
+  data-hover-image="{{ preview_url }}"
+>
+  <div class="case-card__frame">
+    {%- if image != blank -%}
+      {{ image | image_url: width: 1500 | image_tag: alt: img_alt, loading: loading, sizes: '(min-width: 990px) 50vw, 100vw', widths: '400, 600, 850, 1100, 1500', class: 'case-card__image' }}
+    {%- else -%}
+      <div class="placeholder-media">{{ 'image' | placeholder_svg_tag }}</div>
+    {%- endif -%}
+    <span class="case-card__arrow" aria-hidden="true">
+      {% render 'icon', name: 'arrow-up-right' %}
+    </span>
+  </div>
+
+  <div class="case-card__content">
+    <div class="case-card__text">
+      <h3 class="case-card__title h4">{{ title }}</h3>
+      {%- if client != blank -%}
+        <p class="case-card__client meta-value">{{ client }}</p>
+      {%- endif -%}
+    </div>
+
+    <div class="case-card__aside">
+      {%- if tags_string != blank -%}
+        <ul class="case-card__tags" role="list">
+          {%- assign tags = tags_string | split: ',' -%}
+          {%- for tag in tags limit: 3 -%}
+            {%- assign tag_stripped = tag | strip -%}
+            {%- if tag_stripped != blank -%}
+              <li class="pill">{{ tag_stripped }}</li>
+            {%- endif -%}
+          {%- endfor -%}
+        </ul>
+      {%- endif -%}
+      {%- if meta != blank -%}
+        <span class="case-card__meta meta-value">{{ meta }}</span>
+      {%- endif -%}
+    </div>
+  </div>
+</a>
+
+{% stylesheet %}
+  .case-card {
+    display: block;
+    color: rgb(var(--color-foreground));
+    text-decoration: none;
+  }
+
+  .case-card__frame {
+    position: relative;
+    overflow: hidden;
+    aspect-ratio: 4 / 3;
+    border-radius: var(--style-border-radius-cards);
+    background: rgba(var(--color-foreground), 0.06);
+  }
+
+  .case-card__image,
+  .case-card__frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .case-card:hover .case-card__image {
+    transform: scale(var(--hover-zoom-scale, 1.05));
+  }
+
+  .case-card__arrow {
+    position: absolute;
+    right: 1.2rem;
+    bottom: 1.2rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 4.4rem;
+    height: 4.4rem;
+    background: rgb(var(--color-background));
+    color: rgb(var(--color-foreground));
+    border-radius: var(--style-border-radius-buttons);
+    opacity: 0;
+    transform: translateY(0.8rem);
+    transition: opacity 0.3s ease, transform 0.3s ease;
+  }
+
+  .case-card:hover .case-card__arrow,
+  .case-card:focus-visible .case-card__arrow {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .case-card__arrow .icon {
+    width: 1.8rem;
+    height: 1.8rem;
+  }
+
+  .case-card__content {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 1.6rem;
+    margin-top: 1.6rem;
+  }
+
+  .case-card__title {
+    margin: 0;
+  }
+
+  .case-card__client {
+    margin: 0.4rem 0 0;
+    opacity: 0.6;
+  }
+
+  .case-card__aside {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 0.8rem;
+    flex: none;
+  }
+
+  .case-card__tags {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 0.6rem;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .case-card__meta {
+    opacity: 0.6;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .case-card__image,
+    .case-card__frame img,
+    .case-card__arrow {
+      transition: none;
+    }
+  }
+{% endstylesheet %}

@@ -1,0 +1,119 @@
+{
+  "sections": {
+    "main": {
+      "type": "work-page",
+      "blocks": {
+        "intro": {
+          "type": "hero",
+          "settings": {
+            "layout": "statement",
+            "full_height": false,
+            "status_text": "",
+            "eyebrow": "Selected work",
+            "heading": "Work",
+            "text": "<p>A selection of projects we're proud of — and results our clients measure.</p>",
+            "button_label": "",
+            "button_label_2": "",
+            "show_scroll_hint": false,
+            "color_scheme": "scheme-1",
+            "padding_top": 96,
+            "padding_bottom": 48
+          }
+        },
+        "portfolio": {
+          "type": "portfolio",
+          "settings": {
+            "eyebrow": "",
+            "heading": "",
+            "source": "manual",
+            "layout": "editorial",
+            "show_view_all": false,
+            "color_scheme": "scheme-1",
+            "padding_top": 24
+          },
+          "blocks": {
+            "project_1": {
+              "type": "_project",
+              "settings": {
+                "title": "Rebrand for a fintech scale-up",
+                "client": "Nordwind",
+                "tags": "Branding, Web"
+              }
+            },
+            "project_2": {
+              "type": "_project",
+              "settings": {
+                "title": "Shopify store with 2.4x conversion",
+                "client": "Atlas & Co",
+                "tags": "E-Commerce, UX"
+              }
+            },
+            "project_3": {
+              "type": "_project",
+              "settings": {
+                "title": "Campaign platform for a launch",
+                "client": "Verve",
+                "tags": "Content, Campaign"
+              }
+            },
+            "project_4": {
+              "type": "_project",
+              "settings": {
+                "title": "Design system for a SaaS suite",
+                "client": "Mono",
+                "tags": "UI, Design system"
+              }
+            },
+            "project_5": {
+              "type": "_project",
+              "settings": {
+                "title": "Editorial site for a publisher",
+                "client": "Hafen 12",
+                "tags": "Web, Editorial"
+              }
+            },
+            "project_6": {
+              "type": "_project",
+              "settings": {
+                "title": "Identity for a hospitality group",
+                "client": "Studio One",
+                "tags": "Branding, Print"
+              }
+            }
+          },
+          "block_order": [
+            "project_1",
+            "project_2",
+            "project_3",
+            "project_4",
+            "project_5",
+            "project_6"
+          ]
+        },
+        "marquee": {
+          "type": "marquee",
+          "settings": {
+            "color_scheme": "scheme-3",
+            "size": "medium"
+          }
+        },
+        "cta": {
+          "type": "cta",
+          "settings": {
+            "color_scheme": "scheme-2"
+          }
+        }
+      },
+      "block_order": [
+        "intro",
+        "portfolio",
+        "marquee",
+        "cta"
+      ],
+      "settings": {}
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

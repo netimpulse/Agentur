@@ -1,0 +1,106 @@
+{
+  "sections": {
+    "main": {
+      "type": "team-page",
+      "blocks": {
+        "intro": {
+          "type": "hero",
+          "settings": {
+            "layout": "statement",
+            "full_height": false,
+            "status_text": "",
+            "eyebrow": "The team",
+            "heading": "No layers. Just <em>makers</em>.",
+            "text": "<p>Senior people on every project. The person in your kickoff is the person doing the work.</p>",
+            "button_label": "",
+            "button_label_2": "",
+            "show_scroll_hint": false,
+            "color_scheme": "scheme-1",
+            "padding_top": 96,
+            "padding_bottom": 48
+          }
+        },
+        "team": {
+          "type": "team",
+          "settings": {
+            "eyebrow": "",
+            "heading": "",
+            "columns": 3,
+            "color_scheme": "scheme-1",
+            "padding_top": 24
+          },
+          "blocks": {
+            "member_1": {
+              "type": "_team-member",
+              "settings": {
+                "name": "Alex Weber",
+                "role": "Founder & Strategy"
+              }
+            },
+            "member_2": {
+              "type": "_team-member",
+              "settings": {
+                "name": "Jules Brandt",
+                "role": "Creative Direction"
+              }
+            },
+            "member_3": {
+              "type": "_team-member",
+              "settings": {
+                "name": "Sam Okafor",
+                "role": "Engineering Lead"
+              }
+            },
+            "member_4": {
+              "type": "_team-member",
+              "settings": {
+                "name": "Mara Vogel",
+                "role": "Design Lead"
+              }
+            },
+            "member_5": {
+              "type": "_team-member",
+              "settings": {
+                "name": "Chris Tanaka",
+                "role": "Content & SEO"
+              }
+            },
+            "member_6": {
+              "type": "_team-member",
+              "settings": {
+                "name": "Nina Petrova",
+                "role": "Project Management"
+              }
+            }
+          },
+          "block_order": [
+            "member_1",
+            "member_2",
+            "member_3",
+            "member_4",
+            "member_5",
+            "member_6"
+          ]
+        },
+        "cta": {
+          "type": "cta",
+          "settings": {
+            "eyebrow": "Careers",
+            "heading": "Do the best work of your <em>life</em>.",
+            "button_label": "Open positions",
+            "color_scheme": "scheme-3"
+          }
+        }
+      },
+      "block_order": [
+        "intro",
+        "team",
+        "cta"
+      ],
+      "settings": {}
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

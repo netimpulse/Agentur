@@ -1,0 +1,108 @@
+{% comment %}
+  Complete "Case study" page composition for static pages:
+  title, lead, key visual, challenge/solution split, KPI results,
+  client quote and next-project CTA.
+{% endcomment %}
+
+{% content_for 'blocks' %}
+
+{% schema %}
+{
+  "name": "t:sections.case_study_page",
+  "blocks": [{ "type": "@theme" }],
+  "settings": [],
+  "disabled_on": {
+    "groups": ["header", "footer"]
+  },
+  "presets": [
+    {
+      "name": "t:sections.case_study_page",
+      "category": "t:categories.pages",
+      "blocks": [
+        {
+          "type": "hero",
+          "settings": {
+            "layout": "statement",
+            "full_height": false,
+            "status_text": "",
+            "eyebrow": "t:defaults.case_eyebrow",
+            "heading": "t:defaults.case_heading",
+            "text": "t:defaults.case_lead",
+            "button_label": "",
+            "button_label_2": "",
+            "show_scroll_hint": false,
+            "color_scheme": "scheme-1",
+            "padding_top": 96,
+            "padding_bottom": 48
+          }
+        },
+        {
+          "type": "image",
+          "settings": {
+            "ratio": "wide",
+            "width": "full"
+          }
+        },
+        {
+          "type": "media-text",
+          "settings": {
+            "index": "01",
+            "eyebrow": "t:defaults.case_challenge_eyebrow",
+            "heading": "t:defaults.case_challenge_heading",
+            "text": "t:defaults.case_challenge_text",
+            "ratio": "landscape",
+            "color_scheme": "scheme-1"
+          }
+        },
+        {
+          "type": "media-text",
+          "settings": {
+            "index": "02",
+            "eyebrow": "t:defaults.case_solution_eyebrow",
+            "heading": "t:defaults.case_solution_heading",
+            "text": "t:defaults.case_solution_text",
+            "ratio": "landscape",
+            "flip": true,
+            "color_scheme": "scheme-1"
+          }
+        },
+        {
+          "type": "stats",
+          "settings": {
+            "eyebrow": "t:defaults.case_results_eyebrow",
+            "index": "03",
+            "columns": 3,
+            "color_scheme": "scheme-2"
+          },
+          "blocks": [
+            { "type": "_stat", "settings": { "value": "47", "prefix": "+", "suffix": "%", "label": "t:defaults.case_stat_1_label" } },
+            { "type": "_stat", "settings": { "value": "2.4", "suffix": "x", "label": "t:defaults.case_stat_2_label" } },
+            { "type": "_stat", "settings": { "value": "30", "prefix": "-", "suffix": "%", "label": "t:defaults.case_stat_3_label" } }
+          ]
+        },
+        {
+          "type": "testimonials",
+          "settings": {
+            "eyebrow": "",
+            "heading": "",
+            "layout": "single",
+            "color_scheme": "scheme-1"
+          },
+          "blocks": [
+            { "type": "_testimonial", "settings": { "quote": "t:defaults.testimonial_quote", "author": "t:defaults.testimonial_author", "role": "t:defaults.testimonial_role" } }
+          ]
+        },
+        {
+          "type": "cta",
+          "settings": {
+            "eyebrow": "t:defaults.next_project_eyebrow",
+            "heading": "t:defaults.next_project_heading",
+            "button_label": "t:defaults.button_work",
+            "color_scheme": "scheme-2"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

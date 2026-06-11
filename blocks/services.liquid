@@ -1,0 +1,154 @@
+{% doc %}
+  Numbered services list: accordion rows with CSS-counter indexes,
+  deliverable tags and an optional cursor-following image preview
+  on desktop (hover-reveal custom element).
+
+  Accepts nested _service blocks.
+{% enddoc %}
+
+<div
+  class="band block-services color-{{ block.settings.color_scheme.id }}"
+  style="--band-pt: {{ block.settings.padding_top }}px; --band-pb: {{ block.settings.padding_bottom }}px;"
+  {{ block.shopify_attributes }}
+>
+  <div class="block-services__inner">
+    {% render 'block-heading',
+      eyebrow: block.settings.eyebrow,
+      index: block.settings.index,
+      heading: block.settings.heading,
+      text: block.settings.text
+    %}
+
+    <hover-reveal class="block-services__list-wrap">
+      <div class="block-services__list" role="list">
+        {% content_for 'blocks' %}
+      </div>
+      {%- if block.settings.show_preview -%}
+        <div class="hover-preview" data-hover-preview aria-hidden="true">
+          <img alt="" loading="lazy" width="320" height="400">
+        </div>
+      {%- endif -%}
+    </hover-reveal>
+  </div>
+</div>
+
+{% stylesheet %}
+  .block-services__list-wrap {
+    display: block;
+    position: relative;
+  }
+
+  .block-services__list {
+    counter-reset: service;
+    border-top: 0.1rem solid rgba(var(--color-foreground), 0.18);
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "t:blocks.services",
+  "blocks": [{ "type": "_service" }],
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "t:labels.eyebrow",
+      "default": "t:defaults.services_eyebrow"
+    },
+    {
+      "type": "text",
+      "id": "index",
+      "label": "t:labels.index",
+      "info": "t:info.index"
+    },
+    {
+      "type": "inline_richtext",
+      "id": "heading",
+      "label": "t:labels.heading",
+      "default": "t:defaults.services_heading"
+    },
+    {
+      "type": "richtext",
+      "id": "text",
+      "label": "t:labels.text"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_preview",
+      "label": "t:labels.show_hover_preview",
+      "info": "t:info.show_hover_preview",
+      "default": true
+    },
+    {
+      "type": "header",
+      "content": "t:general.style"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "t:labels.color_scheme",
+      "default": "scheme-1"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 160,
+      "step": 8,
+      "unit": "px",
+      "label": "t:labels.padding_top",
+      "default": 96
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 160,
+      "step": 8,
+      "unit": "px",
+      "label": "t:labels.padding_bottom",
+      "default": 96
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:blocks.services",
+      "category": "t:categories.agency",
+      "blocks": [
+        {
+          "type": "_service",
+          "settings": {
+            "title": "t:defaults.service_1_title",
+            "description": "t:defaults.service_text",
+            "tags": "t:defaults.service_1_tags"
+          }
+        },
+        {
+          "type": "_service",
+          "settings": {
+            "title": "t:defaults.service_2_title",
+            "description": "t:defaults.service_text",
+            "tags": "t:defaults.service_2_tags"
+          }
+        },
+        {
+          "type": "_service",
+          "settings": {
+            "title": "t:defaults.service_3_title",
+            "description": "t:defaults.service_text",
+            "tags": "t:defaults.service_3_tags"
+          }
+        },
+        {
+          "type": "_service",
+          "settings": {
+            "title": "t:defaults.service_4_title",
+            "description": "t:defaults.service_text",
+            "tags": "t:defaults.service_4_tags"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

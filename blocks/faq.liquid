@@ -1,0 +1,168 @@
+{% doc %}
+  FAQ band: sticky heading column on the left, native details/summary
+  accordion on the right. Accepts nested _faq-item blocks.
+{% enddoc %}
+
+<div
+  class="band block-faq color-{{ block.settings.color_scheme.id }}"
+  style="--band-pt: {{ block.settings.padding_top }}px; --band-pb: {{ block.settings.padding_bottom }}px;"
+  {{ block.shopify_attributes }}
+>
+  <div class="block-faq__inner">
+    <div class="block-faq__intro">
+      {% render 'block-heading',
+        eyebrow: block.settings.eyebrow,
+        index: block.settings.index,
+        heading: block.settings.heading,
+        text: block.settings.text
+      %}
+      {%- if block.settings.button_label != blank -%}
+        {% render 'button', label: block.settings.button_label, url: block.settings.button_link, style: 'secondary' %}
+      {%- endif -%}
+    </div>
+
+    <div class="block-faq__items">
+      {% content_for 'blocks' %}
+    </div>
+  </div>
+</div>
+
+{% stylesheet %}
+  .block-faq__inner {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: clamp(2.4rem, 5vw, 8rem);
+    align-items: start;
+  }
+
+  .block-faq__intro {
+    position: sticky;
+    top: calc(var(--header-height, 7rem) + 2.4rem);
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .block-faq__items {
+    border-top: 0.1rem solid rgba(var(--color-foreground), 0.18);
+  }
+
+  @media screen and (max-width: 989px) {
+    .block-faq__inner {
+      grid-template-columns: 1fr;
+    }
+
+    .block-faq__intro {
+      position: static;
+    }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "t:blocks.faq",
+  "blocks": [{ "type": "_faq-item" }],
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "t:labels.eyebrow",
+      "default": "t:defaults.faq_eyebrow"
+    },
+    {
+      "type": "text",
+      "id": "index",
+      "label": "t:labels.index",
+      "info": "t:info.index"
+    },
+    {
+      "type": "inline_richtext",
+      "id": "heading",
+      "label": "t:labels.heading",
+      "default": "t:defaults.faq_heading"
+    },
+    {
+      "type": "richtext",
+      "id": "text",
+      "label": "t:labels.text",
+      "default": "t:defaults.faq_text"
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "t:labels.button_label"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "t:labels.button_link"
+    },
+    {
+      "type": "header",
+      "content": "t:general.style"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "t:labels.color_scheme",
+      "default": "scheme-1"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 160,
+      "step": 8,
+      "unit": "px",
+      "label": "t:labels.padding_top",
+      "default": 96
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 160,
+      "step": 8,
+      "unit": "px",
+      "label": "t:labels.padding_bottom",
+      "default": 96
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:blocks.faq",
+      "category": "t:categories.agency",
+      "blocks": [
+        {
+          "type": "_faq-item",
+          "settings": {
+            "question": "t:defaults.faq_1_q",
+            "answer": "t:defaults.faq_a"
+          }
+        },
+        {
+          "type": "_faq-item",
+          "settings": {
+            "question": "t:defaults.faq_2_q",
+            "answer": "t:defaults.faq_a"
+          }
+        },
+        {
+          "type": "_faq-item",
+          "settings": {
+            "question": "t:defaults.faq_3_q",
+            "answer": "t:defaults.faq_a"
+          }
+        },
+        {
+          "type": "_faq-item",
+          "settings": {
+            "question": "t:defaults.faq_4_q",
+            "answer": "t:defaults.faq_a"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

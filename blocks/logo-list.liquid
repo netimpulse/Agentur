@@ -1,0 +1,180 @@
+{% doc %}
+  Client logo wall: static grid or marquee. Logos render grayscale and
+  gain full color on hover (optional). Accepts nested _logo blocks.
+{% enddoc %}
+
+<div
+  class="band block-logos color-{{ block.settings.color_scheme.id }} block-logos--{{ block.settings.layout }} {% if block.settings.grayscale %}block-logos--grayscale{% endif %}"
+  style="--band-pt: {{ block.settings.padding_top }}px; --band-pb: {{ block.settings.padding_bottom }}px; --logo-height: {{ block.settings.logo_height }}px;"
+  {{ block.shopify_attributes }}
+>
+  <div class="block-logos__inner">
+    {%- if block.settings.heading != blank -%}
+      <p class="block-logos__heading eyebrow">{{ block.settings.heading }}</p>
+    {%- endif -%}
+
+    <logo-marquee class="block-logos__viewport" data-layout="{{ block.settings.layout }}">
+      <div class="block-logos__track" data-marquee-track style="--marquee-duration: {{ 70 | minus: block.settings.speed }}s;">
+        <div class="block-logos__group" data-marquee-group role="list">
+          {% content_for 'blocks' %}
+        </div>
+      </div>
+    </logo-marquee>
+  </div>
+</div>
+
+{% stylesheet %}
+  .block-logos__heading {
+    margin-bottom: 2.4rem;
+    opacity: 0.7;
+  }
+
+  .block-logos__viewport {
+    display: block;
+    overflow: hidden;
+  }
+
+  .block-logos--grid .block-logos__track,
+  .block-logos--grid .block-logos__group {
+    flex-wrap: wrap;
+    width: auto;
+  }
+
+  .block-logos__track {
+    display: flex;
+    width: max-content;
+    gap: clamp(2.4rem, 5vw, 6.4rem);
+  }
+
+  .block-logos__track.is-animated {
+    animation: marquee-scroll var(--marquee-duration, 30s) linear infinite;
+  }
+
+  .block-logos__track.is-animated:hover {
+    animation-play-state: paused;
+  }
+
+  .block-logos__group {
+    display: flex;
+    align-items: center;
+    gap: clamp(2.4rem, 5vw, 6.4rem);
+    flex: none;
+  }
+
+  .block-logos--grayscale .logo-item img {
+    filter: grayscale(1);
+    opacity: 0.6;
+    transition: filter 0.25s ease, opacity 0.25s ease;
+  }
+
+  .block-logos--grayscale .logo-item:hover img {
+    filter: grayscale(0);
+    opacity: 1;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .block-logos__track.is-animated {
+      animation: none;
+    }
+
+    .block-logos__track {
+      flex-wrap: wrap;
+      width: auto;
+    }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "t:blocks.logo_list",
+  "blocks": [{ "type": "_logo" }],
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "t:labels.heading",
+      "default": "t:defaults.logos_heading"
+    },
+    {
+      "type": "select",
+      "id": "layout",
+      "label": "t:labels.layout",
+      "options": [
+        { "value": "grid", "label": "t:options.logo_layout.grid" },
+        { "value": "marquee", "label": "t:options.logo_layout.marquee" }
+      ],
+      "default": "marquee"
+    },
+    {
+      "type": "range",
+      "id": "logo_height",
+      "min": 20,
+      "max": 80,
+      "step": 4,
+      "unit": "px",
+      "label": "t:labels.logo_height",
+      "default": 36
+    },
+    {
+      "type": "range",
+      "id": "speed",
+      "min": 10,
+      "max": 60,
+      "step": 5,
+      "label": "t:labels.speed",
+      "default": 35,
+      "visible_if": "{{ block.settings.layout == 'marquee' }}"
+    },
+    {
+      "type": "checkbox",
+      "id": "grayscale",
+      "label": "t:labels.grayscale_logos",
+      "default": true
+    },
+    {
+      "type": "header",
+      "content": "t:general.style"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "t:labels.color_scheme",
+      "default": "scheme-1"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 160,
+      "step": 8,
+      "unit": "px",
+      "label": "t:labels.padding_top",
+      "default": 48
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 160,
+      "step": 8,
+      "unit": "px",
+      "label": "t:labels.padding_bottom",
+      "default": 48
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:blocks.logo_list",
+      "category": "t:categories.agency",
+      "blocks": [
+        { "type": "_logo", "settings": { "label": "Studio One" } },
+        { "type": "_logo", "settings": { "label": "Nordwind" } },
+        { "type": "_logo", "settings": { "label": "Atlas & Co" } },
+        { "type": "_logo", "settings": { "label": "Verve" } },
+        { "type": "_logo", "settings": { "label": "Hafen 12" } },
+        { "type": "_logo", "settings": { "label": "Mono" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

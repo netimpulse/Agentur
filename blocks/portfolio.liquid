@@ -1,0 +1,356 @@
+{% doc %}
+  Portfolio / case studies band. Two sources:
+  - blog: pulls articles from the case study blog (global setting or override)
+  - manual: nested _project blocks
+
+  Three layouts: editorial (asymmetric), grid (uniform), list
+  (hover-reveal rows with cursor-following preview).
+{% enddoc %}
+
+{%- liquid
+  assign case_blog = block.settings.blog | default: settings.case_study_blog
+-%}
+
+<div
+  class="band block-portfolio color-{{ block.settings.color_scheme.id }} block-portfolio--{{ block.settings.layout }}"
+  style="--band-pt: {{ block.settings.padding_top }}px; --band-pb: {{ block.settings.padding_bottom }}px;"
+  {{ block.shopify_attributes }}
+>
+  <div class="block-portfolio__inner">
+    <div class="block-portfolio__head">
+      {% render 'block-heading',
+        eyebrow: block.settings.eyebrow,
+        index: block.settings.index,
+        heading: block.settings.heading,
+        text: block.settings.text
+      %}
+      {%- if block.settings.show_view_all and case_blog != blank and block.settings.source == 'blog' -%}
+        <div class="block-portfolio__view-all">
+          {% render 'button', label: block.settings.view_all_label, url: case_blog.url, style: 'link' %}
+        </div>
+      {%- endif -%}
+    </div>
+
+    <hover-reveal class="block-portfolio__wrap">
+      <div class="block-portfolio__grid" role="list">
+        {%- if block.settings.source == 'blog' -%}
+          {%- if case_blog != blank and case_blog.articles_count > 0 -%}
+            {%- for article in case_blog.articles limit: block.settings.limit -%}
+              {%- liquid
+                assign card_client = article.metafields.custom.client.value
+                assign card_tags = article.tags | join: ', '
+                assign card_meta = article.metafields.custom.year.value
+                if card_meta == blank
+                  assign card_meta = article.published_at | date: '%Y'
+                endif
+                assign card_lazy = true
+                if forloop.first
+                  assign card_lazy = false
+                endif
+              -%}
+              <div class="block-portfolio__item reveal" role="listitem">
+                {% render 'case-card',
+                  title: article.title,
+                  url: article.url,
+                  image: article.image,
+                  client: card_client,
+                  tags_string: card_tags,
+                  meta: card_meta,
+                  lazy: card_lazy
+                %}
+              </div>
+            {%- endfor -%}
+          {%- elsif request.design_mode -%}
+            <p class="block-portfolio__onboarding">{{ 'onboarding.portfolio_blog_hint' | t }}</p>
+          {%- endif -%}
+        {%- else -%}
+          {% content_for 'blocks' %}
+        {%- endif -%}
+      </div>
+
+      <div class="hover-preview" data-hover-preview aria-hidden="true">
+        <img alt="" loading="lazy" width="320" height="400">
+      </div>
+    </hover-reveal>
+  </div>
+</div>
+
+{% stylesheet %}
+  .block-portfolio__head {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 2.4rem;
+  }
+
+  .block-portfolio__view-all {
+    margin-bottom: clamp(2.4rem, 4vw, 4.8rem);
+    flex: none;
+  }
+
+  .block-portfolio__wrap {
+    display: block;
+    position: relative;
+  }
+
+  .block-portfolio__onboarding {
+    padding: 4rem;
+    border: 0.1rem dashed rgba(var(--color-foreground), 0.4);
+    text-align: center;
+    grid-column: 1 / -1;
+  }
+
+  /* Grid + editorial layouts */
+  .block-portfolio--grid .block-portfolio__grid,
+  .block-portfolio--editorial .block-portfolio__grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: clamp(2rem, 4vw, 6rem) clamp(2rem, 3vw, 4rem);
+  }
+
+  .block-portfolio--editorial .block-portfolio__grid {
+    align-items: start;
+  }
+
+  .block-portfolio--editorial .block-portfolio__item:nth-child(2n) {
+    transform: translateY(clamp(2rem, 6vw, 8rem));
+  }
+
+  .block-portfolio--editorial .block-portfolio__item:nth-child(4n + 1) .case-card__frame {
+    aspect-ratio: 4 / 3;
+  }
+
+  .block-portfolio--editorial .block-portfolio__item:nth-child(4n + 2) .case-card__frame {
+    aspect-ratio: 3 / 4;
+  }
+
+  .block-portfolio--editorial .block-portfolio__item:nth-child(4n + 3) .case-card__frame {
+    aspect-ratio: 1;
+  }
+
+  .block-portfolio--editorial .block-portfolio__item:nth-child(4n) .case-card__frame {
+    aspect-ratio: 16 / 10;
+  }
+
+  .block-portfolio--editorial .block-portfolio__grid::after {
+    content: '';
+    display: block;
+    height: clamp(2rem, 6vw, 8rem);
+    grid-column: 1 / -1;
+  }
+
+  /* List layout: cards collapse into rows */
+  .block-portfolio--list .block-portfolio__grid {
+    border-top: 0.1rem solid rgba(var(--color-foreground), 0.18);
+  }
+
+  .block-portfolio--list .case-card {
+    display: flex;
+    align-items: center;
+    gap: clamp(1.6rem, 3vw, 4rem);
+    padding: clamp(2rem, 3vw, 3.2rem) 0;
+    border-bottom: 0.1rem solid rgba(var(--color-foreground), 0.18);
+    transition: padding-left 0.25s ease;
+  }
+
+  .block-portfolio--list .case-card:hover {
+    padding-left: 1.2rem;
+  }
+
+  .block-portfolio--list .case-card__frame {
+    display: none;
+  }
+
+  .block-portfolio--list .case-card__content {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 2.4rem;
+    margin-top: 0;
+  }
+
+  .block-portfolio--list .case-card__title {
+    font-size: calc(clamp(2.2rem, 3.4vw, 4.2rem) * var(--heading-scale));
+  }
+
+  @media screen and (max-width: 749px) {
+    .block-portfolio--grid .block-portfolio__grid,
+    .block-portfolio--editorial .block-portfolio__grid {
+      grid-template-columns: 1fr;
+    }
+
+    .block-portfolio--editorial .block-portfolio__item:nth-child(2n) {
+      transform: none;
+    }
+
+    .block-portfolio--editorial .block-portfolio__grid::after {
+      display: none;
+    }
+
+    .block-portfolio__head {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 0;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .block-portfolio--list .case-card {
+      transition: none;
+    }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "t:blocks.portfolio",
+  "blocks": [{ "type": "_project" }],
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "t:labels.eyebrow",
+      "default": "t:defaults.portfolio_eyebrow"
+    },
+    {
+      "type": "text",
+      "id": "index",
+      "label": "t:labels.index",
+      "info": "t:info.index"
+    },
+    {
+      "type": "inline_richtext",
+      "id": "heading",
+      "label": "t:labels.heading",
+      "default": "t:defaults.portfolio_heading"
+    },
+    {
+      "type": "richtext",
+      "id": "text",
+      "label": "t:labels.text"
+    },
+    {
+      "type": "select",
+      "id": "source",
+      "label": "t:labels.portfolio_source",
+      "info": "t:info.portfolio_source",
+      "options": [
+        { "value": "blog", "label": "t:options.source.blog" },
+        { "value": "manual", "label": "t:options.source.manual" }
+      ],
+      "default": "manual"
+    },
+    {
+      "type": "blog",
+      "id": "blog",
+      "label": "t:labels.case_study_blog"
+    },
+    {
+      "type": "range",
+      "id": "limit",
+      "min": 2,
+      "max": 12,
+      "step": 1,
+      "label": "t:labels.max_items",
+      "default": 4,
+      "visible_if": "{{ block.settings.source == 'blog' }}"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_view_all",
+      "label": "t:labels.show_view_all",
+      "default": true,
+      "visible_if": "{{ block.settings.source == 'blog' }}"
+    },
+    {
+      "type": "text",
+      "id": "view_all_label",
+      "label": "t:labels.view_all_label",
+      "default": "t:defaults.view_all_projects",
+      "visible_if": "{{ block.settings.source == 'blog' }}"
+    },
+    {
+      "type": "select",
+      "id": "layout",
+      "label": "t:labels.layout",
+      "options": [
+        { "value": "editorial", "label": "t:options.portfolio_layout.editorial" },
+        { "value": "grid", "label": "t:options.portfolio_layout.grid" },
+        { "value": "list", "label": "t:options.portfolio_layout.list" }
+      ],
+      "default": "editorial"
+    },
+    {
+      "type": "header",
+      "content": "t:general.style"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "t:labels.color_scheme",
+      "default": "scheme-1"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 160,
+      "step": 8,
+      "unit": "px",
+      "label": "t:labels.padding_top",
+      "default": 96
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 160,
+      "step": 8,
+      "unit": "px",
+      "label": "t:labels.padding_bottom",
+      "default": 96
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:blocks.portfolio",
+      "category": "t:categories.agency",
+      "blocks": [
+        {
+          "type": "_project",
+          "settings": {
+            "title": "t:defaults.project_1_title",
+            "client": "t:defaults.project_1_client",
+            "tags": "t:defaults.project_1_tags"
+          }
+        },
+        {
+          "type": "_project",
+          "settings": {
+            "title": "t:defaults.project_2_title",
+            "client": "t:defaults.project_2_client",
+            "tags": "t:defaults.project_2_tags"
+          }
+        },
+        {
+          "type": "_project",
+          "settings": {
+            "title": "t:defaults.project_3_title",
+            "client": "t:defaults.project_3_client",
+            "tags": "t:defaults.project_3_tags"
+          }
+        },
+        {
+          "type": "_project",
+          "settings": {
+            "title": "t:defaults.project_4_title",
+            "client": "t:defaults.project_4_client",
+            "tags": "t:defaults.project_4_tags"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

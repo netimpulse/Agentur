@@ -1,0 +1,153 @@
+{% doc %}
+  Single testimonial card inside the testimonials block.
+{% enddoc %}
+
+<figure class="quote-card reveal" role="listitem" {{ block.shopify_attributes }}>
+  {%- if block.settings.show_stars -%}
+    <div class="quote-card__stars" aria-label="{{ 'general.testimonials.stars_label' | t }}">
+      {%- for i in (1..5) -%}
+        {% render 'icon', name: 'star' %}
+      {%- endfor -%}
+    </div>
+  {%- else -%}
+    {% render 'icon', name: 'quote', class: 'quote-card__mark' %}
+  {%- endif -%}
+
+  {%- if block.settings.quote != blank -%}
+    <blockquote class="quote-card__quote">{{ block.settings.quote }}</blockquote>
+  {%- endif -%}
+
+  <figcaption class="quote-card__caption">
+    {%- if block.settings.avatar != blank -%}
+      {%- assign avatar_alt = block.settings.avatar.alt | default: block.settings.author | escape -%}
+      {{ block.settings.avatar | image_url: width: 96, height: 96, crop: 'center' | image_tag: alt: avatar_alt, loading: 'lazy', class: 'quote-card__avatar', widths: '48, 96' }}
+    {%- endif -%}
+    <div class="quote-card__person">
+      {%- if block.settings.author != blank -%}
+        <span class="quote-card__author">{{ block.settings.author }}</span>
+      {%- endif -%}
+      {%- if block.settings.role != blank -%}
+        <span class="quote-card__role meta-value">{{ block.settings.role }}</span>
+      {%- endif -%}
+    </div>
+    {%- if block.settings.logo != blank -%}
+      {%- assign logo_alt = block.settings.logo.alt | default: block.settings.role | escape -%}
+      {{ block.settings.logo | image_url: width: 240 | image_tag: alt: logo_alt, loading: 'lazy', class: 'quote-card__logo', widths: '120, 240' }}
+    {%- endif -%}
+  </figcaption>
+</figure>
+
+{% stylesheet %}
+  .quote-card {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+    margin: 0;
+    padding: clamp(2.4rem, 3vw, 3.2rem);
+    border: 0.1rem solid rgba(var(--color-foreground), 0.18);
+    border-radius: var(--style-border-radius-cards);
+  }
+
+  .quote-card__mark {
+    width: 2.8rem;
+    height: 2.8rem;
+    opacity: 0.4;
+  }
+
+  .quote-card__stars {
+    display: flex;
+    gap: 0.3rem;
+  }
+
+  .quote-card__stars .icon {
+    width: 1.6rem;
+    height: 1.6rem;
+  }
+
+  .quote-card__quote {
+    margin: 0;
+    font-size: 1.8rem;
+    line-height: 1.5;
+    flex: 1;
+  }
+
+  .quote-card__caption {
+    display: flex;
+    align-items: center;
+    gap: 1.2rem;
+  }
+
+  .quote-card__avatar {
+    width: 4.8rem;
+    height: 4.8rem;
+    border-radius: 50%;
+    object-fit: cover;
+    flex: none;
+  }
+
+  .quote-card__person {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+    flex: 1;
+    min-width: 0;
+  }
+
+  .quote-card__author {
+    font-weight: 600;
+    font-size: 1.4rem;
+  }
+
+  .quote-card__role {
+    opacity: 0.6;
+  }
+
+  .quote-card__logo {
+    max-height: 3.2rem;
+    width: auto;
+    max-width: 10rem;
+    object-fit: contain;
+    flex: none;
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "t:blocks.testimonial",
+  "settings": [
+    {
+      "type": "textarea",
+      "id": "quote",
+      "label": "t:labels.quote",
+      "default": "t:defaults.testimonial_quote"
+    },
+    {
+      "type": "text",
+      "id": "author",
+      "label": "t:labels.author",
+      "default": "t:defaults.testimonial_author"
+    },
+    {
+      "type": "text",
+      "id": "role",
+      "label": "t:labels.role_company"
+    },
+    {
+      "type": "image_picker",
+      "id": "avatar",
+      "label": "t:labels.avatar"
+    },
+    {
+      "type": "image_picker",
+      "id": "logo",
+      "label": "t:labels.company_logo"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_stars",
+      "label": "t:labels.show_stars",
+      "default": false
+    }
+  ]
+}
+{% endschema %}

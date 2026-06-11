@@ -1,28 +1,52 @@
 {% doc %}
-  Renders a text block.
-
-  @example
-  {% content_for 'block', type: 'text', id: 'text' %}
+  Rich text block with size and width controls.
 {% enddoc %}
 
 <div
-  class="text {{ block.settings.text_style }}"
-  style="--text-align: {{ block.settings.alignment }}"
+  class="block-text block-text--{{ block.settings.size }} block-text--{{ block.settings.alignment }} block-text--w-{{ block.settings.width }}"
   {{ block.shopify_attributes }}
 >
   {{ block.settings.text }}
 </div>
 
 {% stylesheet %}
-  .text {
-    text-align: var(--text-align);
+  .block-text {
+    line-height: 1.65;
   }
-  .text--title {
-    font-size: 2rem;
-    font-weight: 700;
+
+  .block-text > * + * {
+    margin-block-start: 1.2rem;
   }
-  .text--subtitle {
-    font-size: 1.5rem;
+
+  .block-text--small {
+    font-size: 1.4rem;
+  }
+
+  .block-text--regular {
+    font-size: 1.6rem;
+  }
+
+  .block-text--lead {
+    font-size: clamp(1.8rem, 2.4vw, 2.6rem);
+    line-height: 1.45;
+  }
+
+  .block-text--center {
+    text-align: center;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .block-text--w-narrow {
+    max-width: 52ch;
+  }
+
+  .block-text--w-normal {
+    max-width: 72ch;
+  }
+
+  .block-text--w-full {
+    max-width: none;
   }
 {% endstylesheet %}
 
@@ -31,29 +55,49 @@
   "name": "t:general.text",
   "settings": [
     {
-      "type": "text",
+      "type": "richtext",
       "id": "text",
       "label": "t:labels.text",
-      "default": "Text"
+      "default": "t:defaults.text"
     },
     {
       "type": "select",
-      "id": "text_style",
-      "label": "t:labels.text_style",
+      "id": "size",
+      "label": "t:labels.size",
       "options": [
-        { "value": "text--title", "label": "t:options.text_style.title" },
-        { "value": "text--subtitle", "label": "t:options.text_style.subtitle" },
-        { "value": "text--normal", "label": "t:options.text_style.normal" }
+        { "value": "small", "label": "t:options.size.small" },
+        { "value": "regular", "label": "t:options.size.medium" },
+        { "value": "lead", "label": "t:options.size.large" }
       ],
-      "default": "text--title"
+      "default": "regular"
     },
     {
-      "type": "text_alignment",
+      "type": "select",
+      "id": "width",
+      "label": "t:labels.width",
+      "options": [
+        { "value": "narrow", "label": "t:options.width.narrow" },
+        { "value": "normal", "label": "t:options.width.normal" },
+        { "value": "full", "label": "t:options.width.full" }
+      ],
+      "default": "normal"
+    },
+    {
+      "type": "select",
       "id": "alignment",
       "label": "t:labels.alignment",
+      "options": [
+        { "value": "left", "label": "t:options.alignment.left" },
+        { "value": "center", "label": "t:options.alignment.center" }
+      ],
       "default": "left"
     }
   ],
-  "presets": [{ "name": "t:general.text" }]
+  "presets": [
+    {
+      "name": "t:general.text",
+      "category": "t:categories.basic"
+    }
+  ]
 }
 {% endschema %}

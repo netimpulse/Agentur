@@ -1,47 +1,190 @@
 {% comment %}
-  This section is used in the collection template to render collection page
-  listing all products within a collection.
-
-  https://shopify.dev/docs/storefronts/themes/architecture/templates/collection
+  Main collection section: header, sort toolbar, product grid
+  and pagination — for productized services and merch.
 {% endcomment %}
 
-<h1>{{ collection.title }}</h1>
+<div
+  class="main-collection color-{{ section.settings.color_scheme.id }}"
+  style="--band-pt: {{ section.settings.padding_top }}px; --band-pb: {{ section.settings.padding_bottom }}px; --collection-columns: {{ section.settings.columns }};"
+>
+  <div class="main-collection__inner">
+    <header class="main-collection__header">
+      <p class="eyebrow">{{ 'collections.title' | t }}</p>
+      <h1 class="main-collection__title h1">{{ collection.title }}</h1>
+      {%- if section.settings.show_description and collection.description != blank -%}
+        <div class="main-collection__description">{{ collection.description }}</div>
+      {%- endif -%}
+    </header>
 
-<div class="collection-products">
-  {% paginate collection.products by 20 %}
-    {% for product in collection.products %}
-      <div class="collection-product">
-        {% if product.featured_image %}
-          {% render 'image',
-            class: 'collection-product__image',
-            image: product.featured_image,
-            url: product.url,
-            width: 400,
-            height: 400,
-            crop: 'center'
-          %}
-        {% endif %}
-        <div class="collection-product__content">
-          <p>{{ product.title | escape | link_to: product.url }}</p>
-          <p>{{ product.price | money }}</p>
+    {%- paginate collection.products by 12 -%}
+      {%- if section.settings.show_sort -%}
+        <div class="main-collection__toolbar">
+          <span class="meta-value">{{ 'collections.products_count' | t: count: collection.products_count }}</span>
+          <form class="main-collection__sort" method="get" action="{{ collection.url }}">
+            <label class="meta-label" for="SortBy-{{ section.id }}">{{ 'collections.sort_by' | t }}</label>
+            <select id="SortBy-{{ section.id }}" name="sort_by" data-sort-select>
+              {%- for option in collection.sort_options -%}
+                <option value="{{ option.value }}" {% if option.value == collection.sort_by %}selected{% endif %}>
+                  {{ option.name }}
+                </option>
+              {%- endfor -%}
+            </select>
+            <noscript>
+              <button type="submit" class="btn btn--secondary">{{ 'collections.apply' | t }}</button>
+            </noscript>
+          </form>
         </div>
-      </div>
-    {% endfor %}
+      {%- endif -%}
 
-    {{ paginate | default_pagination }}
-  {% endpaginate %}
+      {%- if collection.products.size == 0 -%}
+        <p class="main-collection__empty">{{ 'collections.empty' | t }}</p>
+      {%- else -%}
+        <div class="main-collection__grid">
+          {%- for product in collection.products -%}
+            {%- liquid
+              assign lazy = true
+              if forloop.index < 4
+                assign lazy = false
+              endif
+            -%}
+            {% render 'product-card', product: product, lazy: lazy %}
+          {%- endfor -%}
+        </div>
+
+        {%- if paginate.pages > 1 -%}
+          <nav class="pagination" aria-label="{{ 'general.pagination.label' | t }}">
+            {{- paginate | default_pagination -}}
+          </nav>
+        {%- endif -%}
+      {%- endif -%}
+    {%- endpaginate -%}
+  </div>
 </div>
 
 {% stylesheet %}
-  .collection-products {
+  .main-collection {
+    grid-column: 1 / -1;
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(500px, 1fr));
+    grid-template-columns: var(--content-grid);
+    padding-top: var(--band-pt, 6.4rem);
+    padding-bottom: var(--band-pb, 6.4rem);
+  }
+
+  .main-collection > * {
+    grid-column: 2;
+  }
+
+  .main-collection__header {
+    display: flex;
+    flex-direction: column;
+    gap: 1.6rem;
+    margin-bottom: clamp(2.4rem, 4vw, 4rem);
+  }
+
+  .main-collection__description {
+    max-width: 56ch;
+    opacity: 0.85;
+  }
+
+  .main-collection__toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.6rem;
+    flex-wrap: wrap;
+    border-top: 0.1rem solid rgba(var(--color-foreground), 0.18);
+    border-bottom: 0.1rem solid rgba(var(--color-foreground), 0.18);
+    padding: 1.2rem 0;
+    margin-bottom: clamp(2.4rem, 3vw, 4rem);
+  }
+
+  .main-collection__sort {
+    display: flex;
+    align-items: center;
+    gap: 1.2rem;
+  }
+
+  .main-collection__sort select {
+    width: auto;
+    padding: 0.8rem 3.6rem 0.8rem 1.2rem;
+  }
+
+  .main-collection__grid {
+    display: grid;
+    grid-template-columns: repeat(var(--collection-columns, 3), 1fr);
+    gap: clamp(2.4rem, 3vw, 4rem) clamp(1.6rem, 2vw, 2.4rem);
+  }
+
+  .main-collection__empty {
+    padding: 6.4rem 0;
+    text-align: center;
+    opacity: 0.7;
+  }
+
+  @media screen and (max-width: 989px) {
+    .main-collection__grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media screen and (max-width: 599px) {
+    .main-collection__grid {
+      grid-template-columns: 1fr;
+    }
   }
 {% endstylesheet %}
 
 {% schema %}
 {
   "name": "t:general.collection",
-  "settings": []
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "show_description",
+      "label": "t:labels.show_description",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_sort",
+      "label": "t:labels.show_sort",
+      "default": true
+    },
+    {
+      "type": "range",
+      "id": "columns",
+      "min": 2,
+      "max": 4,
+      "step": 1,
+      "label": "t:labels.columns",
+      "default": 3
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "t:labels.color_scheme",
+      "default": "scheme-1"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 160,
+      "step": 8,
+      "unit": "px",
+      "label": "t:labels.padding_top",
+      "default": 80
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 160,
+      "step": 8,
+      "unit": "px",
+      "label": "t:labels.padding_bottom",
+      "default": 96
+    }
+  ]
 }
 {% endschema %}

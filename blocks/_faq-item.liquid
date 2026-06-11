@@ -1,0 +1,85 @@
+{% doc %}
+  Single question/answer row inside the FAQ block.
+{% enddoc %}
+
+<details class="faq-item" {{ block.shopify_attributes }}>
+  <summary class="faq-item__summary">
+    <span class="faq-item__question h5">{{ block.settings.question }}</span>
+    <span class="faq-item__toggle" aria-hidden="true">
+      {% render 'icon', name: 'plus', class: 'faq-item__plus' %}
+      {% render 'icon', name: 'minus', class: 'faq-item__minus' %}
+    </span>
+  </summary>
+  <div class="faq-item__answer">
+    {{ block.settings.answer }}
+  </div>
+</details>
+
+{% stylesheet %}
+  .faq-item {
+    border-bottom: 0.1rem solid rgba(var(--color-foreground), 0.18);
+  }
+
+  .faq-item__summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.6rem;
+    padding: 2rem 0;
+    cursor: pointer;
+    list-style: none;
+  }
+
+  .faq-item__summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .faq-item__toggle {
+    flex: none;
+    display: inline-flex;
+  }
+
+  .faq-item__toggle .icon {
+    width: 1.8rem;
+    height: 1.8rem;
+  }
+
+  .faq-item[open] .faq-item__plus {
+    display: none;
+  }
+
+  .faq-item:not([open]) .faq-item__minus {
+    display: none;
+  }
+
+  .faq-item__answer {
+    padding: 0 0 2.4rem;
+    max-width: 60ch;
+    line-height: 1.65;
+    opacity: 0.9;
+  }
+
+  .faq-item__answer > * + * {
+    margin-block-start: 1rem;
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "t:blocks.faq_item",
+  "settings": [
+    {
+      "type": "text",
+      "id": "question",
+      "label": "t:labels.question",
+      "default": "t:defaults.faq_1_q"
+    },
+    {
+      "type": "richtext",
+      "id": "answer",
+      "label": "t:labels.answer",
+      "default": "t:defaults.faq_a"
+    }
+  ]
+}
+{% endschema %}

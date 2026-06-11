@@ -1,0 +1,199 @@
+{% doc %}
+  Insights band: latest posts from a chosen blog as grid or list.
+{% enddoc %}
+
+{%- assign posts_blog = block.settings.blog -%}
+
+<div
+  class="band block-blog-posts color-{{ block.settings.color_scheme.id }}"
+  style="--band-pt: {{ block.settings.padding_top }}px; --band-pb: {{ block.settings.padding_bottom }}px; --posts-columns: {{ block.settings.columns }};"
+  {{ block.shopify_attributes }}
+>
+  <div class="block-blog-posts__inner">
+    <div class="block-blog-posts__head">
+      {% render 'block-heading',
+        eyebrow: block.settings.eyebrow,
+        index: block.settings.index,
+        heading: block.settings.heading,
+        text: block.settings.text
+      %}
+      {%- if block.settings.show_view_all and posts_blog != blank -%}
+        <div class="block-blog-posts__view-all">
+          {% render 'button', label: block.settings.view_all_label, url: posts_blog.url, style: 'link' %}
+        </div>
+      {%- endif -%}
+    </div>
+
+    {%- if posts_blog != blank and posts_blog.articles_count > 0 -%}
+      <div class="block-blog-posts__grid">
+        {%- for article in posts_blog.articles limit: block.settings.limit -%}
+          {% render 'article-card',
+            article: article,
+            show_excerpt: block.settings.show_excerpt,
+            show_author: block.settings.show_author
+          %}
+        {%- endfor -%}
+      </div>
+    {%- elsif request.design_mode -%}
+      <p class="block-blog-posts__onboarding">{{ 'onboarding.blog_hint' | t }}</p>
+    {%- endif -%}
+  </div>
+</div>
+
+{% stylesheet %}
+  .block-blog-posts__head {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 2.4rem;
+  }
+
+  .block-blog-posts__view-all {
+    margin-bottom: clamp(2.4rem, 4vw, 4.8rem);
+    flex: none;
+  }
+
+  .block-blog-posts__grid {
+    display: grid;
+    grid-template-columns: repeat(var(--posts-columns, 3), 1fr);
+    gap: clamp(2.4rem, 3vw, 4rem) clamp(1.6rem, 2vw, 2.4rem);
+  }
+
+  .block-blog-posts__onboarding {
+    padding: 4rem;
+    border: 0.1rem dashed rgba(var(--color-foreground), 0.4);
+    text-align: center;
+  }
+
+  @media screen and (max-width: 989px) {
+    .block-blog-posts__grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media screen and (max-width: 599px) {
+    .block-blog-posts__grid {
+      grid-template-columns: 1fr;
+    }
+
+    .block-blog-posts__head {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 0;
+    }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "t:blocks.blog_posts",
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "t:labels.eyebrow",
+      "default": "t:defaults.blog_eyebrow"
+    },
+    {
+      "type": "text",
+      "id": "index",
+      "label": "t:labels.index",
+      "info": "t:info.index"
+    },
+    {
+      "type": "inline_richtext",
+      "id": "heading",
+      "label": "t:labels.heading",
+      "default": "t:defaults.blog_heading"
+    },
+    {
+      "type": "richtext",
+      "id": "text",
+      "label": "t:labels.text"
+    },
+    {
+      "type": "blog",
+      "id": "blog",
+      "label": "t:general.blog"
+    },
+    {
+      "type": "range",
+      "id": "limit",
+      "min": 2,
+      "max": 9,
+      "step": 1,
+      "label": "t:labels.max_items",
+      "default": 3
+    },
+    {
+      "type": "range",
+      "id": "columns",
+      "min": 2,
+      "max": 4,
+      "step": 1,
+      "label": "t:labels.columns",
+      "default": 3
+    },
+    {
+      "type": "checkbox",
+      "id": "show_excerpt",
+      "label": "t:labels.show_excerpt",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "show_author",
+      "label": "t:labels.show_author",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "show_view_all",
+      "label": "t:labels.show_view_all",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "view_all_label",
+      "label": "t:labels.view_all_label",
+      "default": "t:defaults.view_all_posts"
+    },
+    {
+      "type": "header",
+      "content": "t:general.style"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "t:labels.color_scheme",
+      "default": "scheme-1"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 160,
+      "step": 8,
+      "unit": "px",
+      "label": "t:labels.padding_top",
+      "default": 96
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 160,
+      "step": 8,
+      "unit": "px",
+      "label": "t:labels.padding_bottom",
+      "default": 96
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:blocks.blog_posts",
+      "category": "t:categories.agency"
+    }
+  ]
+}
+{% endschema %}

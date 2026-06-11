@@ -1,0 +1,46 @@
+{% doc %}
+  Renders a product price with compare-at support.
+
+  @param {object} product - The product object
+  @param {boolean} [use_variant] - Use the selected/first variant price
+
+  @example
+  {% render 'price', product: product %}
+{% enddoc %}
+
+{%- liquid
+  if use_variant
+    assign target = product.selected_or_first_available_variant
+  else
+    assign target = product
+  endif
+
+  assign price = target.price
+  assign compare_at = target.compare_at_price
+  assign price_money = price | money
+-%}
+
+<div class="price {% if compare_at > price %}price--on-sale{% endif %}">
+  {%- if product.price_varies and use_variant != true -%}
+    <span class="price__current">{{ 'products.price.from' | t: price: price_money }}</span>
+  {%- else -%}
+    <span class="price__current" data-product-price>{{ price | money }}</span>
+  {%- endif -%}
+  <s class="price__compare" data-product-compare-price {% unless compare_at > price %}hidden{% endunless %}>
+    {%- if compare_at > price %}{{ compare_at | money }}{% endif -%}
+  </s>
+</div>
+
+{% stylesheet %}
+  .price {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 1rem;
+    font-family: var(--font-accent--family);
+    font-size: 1.5rem;
+  }
+
+  .price__compare {
+    opacity: 0.5;
+  }
+{% endstylesheet %}

@@ -1,0 +1,144 @@
+{
+  "sections": {
+    "main": {
+      "type": "about-page",
+      "blocks": {
+        "intro": {
+          "type": "hero",
+          "settings": {
+            "layout": "statement",
+            "full_height": false,
+            "status_text": "",
+            "eyebrow": "About us",
+            "heading": "Design studio with an <em>opinion</em>.",
+            "text": "<p>Founded on the belief that good design is good business. We work with companies who want both.</p>",
+            "button_label": "",
+            "button_label_2": "",
+            "show_scroll_hint": false,
+            "color_scheme": "scheme-1",
+            "padding_top": 96,
+            "padding_bottom": 96
+          }
+        },
+        "story": {
+          "type": "media-text",
+          "settings": {
+            "index": "01",
+            "eyebrow": "Our story",
+            "heading": "From two desks to <em>two floors</em>.",
+            "text": "<p>What started as a two-person studio is now a senior team serving clients across Europe and the US. The principle never changed: small teams, full ownership, work we'd put our own name on.</p>",
+            "ratio": "portrait",
+            "color_scheme": "scheme-1"
+          }
+        },
+        "stats": {
+          "type": "stats",
+          "settings": {
+            "color_scheme": "scheme-2"
+          },
+          "blocks": {
+            "stat_1": {
+              "type": "_stat",
+              "settings": {
+                "value": "150",
+                "suffix": "+",
+                "label": "Projects shipped"
+              }
+            },
+            "stat_2": {
+              "type": "_stat",
+              "settings": {
+                "value": "12",
+                "suffix": "",
+                "label": "Design awards"
+              }
+            },
+            "stat_3": {
+              "type": "_stat",
+              "settings": {
+                "value": "98",
+                "suffix": "%",
+                "label": "Client retention"
+              }
+            },
+            "stat_4": {
+              "type": "_stat",
+              "settings": {
+                "value": "15",
+                "suffix": "+",
+                "label": "Years of craft"
+              }
+            }
+          },
+          "block_order": [
+            "stat_1",
+            "stat_2",
+            "stat_3",
+            "stat_4"
+          ]
+        },
+        "team": {
+          "type": "team",
+          "settings": {
+            "index": "02",
+            "color_scheme": "scheme-1"
+          },
+          "blocks": {
+            "member_1": {
+              "type": "_team-member",
+              "settings": {
+                "name": "Alex Weber",
+                "role": "Founder & Strategy"
+              }
+            },
+            "member_2": {
+              "type": "_team-member",
+              "settings": {
+                "name": "Jules Brandt",
+                "role": "Creative Direction"
+              }
+            },
+            "member_3": {
+              "type": "_team-member",
+              "settings": {
+                "name": "Sam Okafor",
+                "role": "Engineering Lead"
+              }
+            }
+          },
+          "block_order": [
+            "member_1",
+            "member_2",
+            "member_3"
+          ]
+        },
+        "marquee": {
+          "type": "marquee",
+          "settings": {
+            "color_scheme": "scheme-3",
+            "size": "medium"
+          }
+        },
+        "cta": {
+          "type": "cta",
+          "settings": {
+            "index": "03",
+            "color_scheme": "scheme-2"
+          }
+        }
+      },
+      "block_order": [
+        "intro",
+        "story",
+        "stats",
+        "team",
+        "marquee",
+        "cta"
+      ],
+      "settings": {}
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

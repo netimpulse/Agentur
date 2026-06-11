@@ -1,0 +1,218 @@
+{% doc %}
+  Split band: image or video next to eyebrow/heading/text/button.
+{% enddoc %}
+
+{%- liquid
+  assign img_alt = block.settings.image.alt | default: block.settings.heading | strip_html | escape
+-%}
+
+<div
+  class="band block-media-text color-{{ block.settings.color_scheme.id }} {% if block.settings.flip %}block-media-text--flip{% endif %}"
+  style="--band-pt: {{ block.settings.padding_top }}px; --band-pb: {{ block.settings.padding_bottom }}px;"
+  {{ block.shopify_attributes }}
+>
+  <div class="block-media-text__inner">
+    <div class="block-media-text__media reveal">
+      <div class="block-media-text__frame block-media-text__frame--{{ block.settings.ratio }}">
+        {%- if block.settings.video != blank -%}
+          {{ block.settings.video | video_tag: autoplay: true, loop: true, muted: true, controls: false, playsinline: true, preload: 'metadata' }}
+        {%- elsif block.settings.image != blank -%}
+          {{ block.settings.image | image_url: width: 1500 | image_tag: alt: img_alt, loading: 'lazy', sizes: '(min-width: 990px) 50vw, 100vw', widths: '550, 750, 1100, 1500' }}
+        {%- else -%}
+          <div class="placeholder-media">{{ 'image' | placeholder_svg_tag }}</div>
+        {%- endif -%}
+      </div>
+    </div>
+
+    <div class="block-media-text__content reveal" style="--reveal-delay: 0.1s;">
+      {% render 'block-heading',
+        eyebrow: block.settings.eyebrow,
+        index: block.settings.index,
+        heading: block.settings.heading,
+        heading_size: 'h2',
+        text: block.settings.text
+      %}
+      {%- if block.settings.button_label != blank -%}
+        {% render 'button', label: block.settings.button_label, url: block.settings.button_link, style: block.settings.button_style %}
+      {%- endif -%}
+    </div>
+  </div>
+</div>
+
+{% stylesheet %}
+  .block-media-text__inner {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(2.4rem, 5vw, 8rem);
+    align-items: center;
+  }
+
+  .block-media-text--flip .block-media-text__media {
+    order: 2;
+  }
+
+  .block-media-text__frame {
+    overflow: hidden;
+    border-radius: var(--style-border-radius-cards);
+    background: rgba(var(--color-foreground), 0.06);
+  }
+
+  .block-media-text__frame img,
+  .block-media-text__frame video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .block-media-text__frame--natural img {
+    height: auto;
+  }
+
+  .block-media-text__frame--landscape {
+    aspect-ratio: 4 / 3;
+  }
+
+  .block-media-text__frame--portrait {
+    aspect-ratio: 3 / 4;
+  }
+
+  .block-media-text__frame--square {
+    aspect-ratio: 1;
+  }
+
+  .block-media-text__content .block-heading {
+    margin-bottom: 2.4rem;
+  }
+
+  @media screen and (max-width: 749px) {
+    .block-media-text__inner {
+      grid-template-columns: 1fr;
+    }
+
+    .block-media-text--flip .block-media-text__media {
+      order: 0;
+    }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "t:blocks.media_text",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "t:labels.image"
+    },
+    {
+      "type": "video",
+      "id": "video",
+      "label": "t:labels.video",
+      "info": "t:info.media_video"
+    },
+    {
+      "type": "select",
+      "id": "ratio",
+      "label": "t:labels.aspect_ratio",
+      "options": [
+        { "value": "natural", "label": "t:options.ratio.natural" },
+        { "value": "landscape", "label": "t:options.ratio.landscape" },
+        { "value": "portrait", "label": "t:options.ratio.portrait" },
+        { "value": "square", "label": "t:options.ratio.square" }
+      ],
+      "default": "portrait"
+    },
+    {
+      "type": "checkbox",
+      "id": "flip",
+      "label": "t:labels.flip_layout",
+      "default": false
+    },
+    {
+      "type": "header",
+      "content": "t:general.content"
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "t:labels.eyebrow",
+      "default": "t:defaults.media_text_eyebrow"
+    },
+    {
+      "type": "text",
+      "id": "index",
+      "label": "t:labels.index",
+      "info": "t:info.index"
+    },
+    {
+      "type": "inline_richtext",
+      "id": "heading",
+      "label": "t:labels.heading",
+      "default": "t:defaults.media_text_heading"
+    },
+    {
+      "type": "richtext",
+      "id": "text",
+      "label": "t:labels.text",
+      "default": "t:defaults.media_text_text"
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "t:labels.button_label"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "t:labels.button_link"
+    },
+    {
+      "type": "select",
+      "id": "button_style",
+      "label": "t:labels.button_style",
+      "options": [
+        { "value": "primary", "label": "t:options.button_style.primary" },
+        { "value": "secondary", "label": "t:options.button_style.secondary" },
+        { "value": "link", "label": "t:options.button_style.link" }
+      ],
+      "default": "secondary"
+    },
+    {
+      "type": "header",
+      "content": "t:general.style"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "t:labels.color_scheme",
+      "default": "scheme-1"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 160,
+      "step": 8,
+      "unit": "px",
+      "label": "t:labels.padding_top",
+      "default": 96
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 160,
+      "step": 8,
+      "unit": "px",
+      "label": "t:labels.padding_bottom",
+      "default": 96
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:blocks.media_text",
+      "category": "t:categories.agency"
+    }
+  ]
+}
+{% endschema %}

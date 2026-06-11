@@ -1,0 +1,43 @@
+{% doc %}
+  Renders a themed button or link button.
+
+  @param {string} label - Button text
+  @param {string} [url] - Destination URL; renders <a> when set, <button> otherwise
+  @param {string} [style] - 'primary' (default) | 'secondary' | 'link'
+  @param {string} [type] - Button type when rendered as <button>
+  @param {string} [class] - Extra CSS classes
+  @param {boolean} [external] - Open the link in a new tab
+  @param {boolean} [show_icon] - Force the arrow icon on/off; defaults to the global setting
+
+  @example
+  {% render 'button', label: 'Projekt starten', url: '/pages/kontakt' %}
+{% enddoc %}
+
+{%- liquid
+  assign btn_style = style | default: 'primary'
+  if show_icon == nil
+    assign show_icon = settings.button_arrows
+  endif
+-%}
+
+{%- if url != blank -%}
+  <a
+    class="btn btn--{{ btn_style }} {{ class }}"
+    href="{{ url }}"
+    {% if external %}
+      target="_blank" rel="noopener"
+    {% endif %}
+  >
+    <span>{{ label }}</span>
+    {%- if show_icon -%}
+      {% render 'icon', name: 'arrow-up-right' %}
+    {%- endif -%}
+  </a>
+{%- else -%}
+  <button class="btn btn--{{ btn_style }} {{ class }}" type="{{ type | default: 'button' }}">
+    <span>{{ label }}</span>
+    {%- if show_icon -%}
+      {% render 'icon', name: 'arrow-up-right' %}
+    {%- endif -%}
+  </button>
+{%- endif -%}

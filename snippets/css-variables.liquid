@@ -1,18 +1,67 @@
+{% doc %}
+  Outputs the global CSS custom properties for the theme:
+  font faces, typography tokens, layout tokens and one class
+  per color scheme (.color-scheme-id).
+
+  Rendered once in the <head> of every layout file.
+{% enddoc %}
+
 {% style %}
-  {% # Loads all font variantions with display: swap %}
   {{ settings.type_primary_font | font_face: font_display: 'swap' }}
   {{ settings.type_primary_font | font_modify: 'weight', 'bold' | font_face: font_display: 'swap' }}
-  {{ settings.type_primary_font | font_modify: 'weight', 'bold' | font_modify: 'style', 'italic' | font_face: font_display: 'swap' }}
   {{ settings.type_primary_font | font_modify: 'style', 'italic' | font_face: font_display: 'swap' }}
+  {{ settings.type_display_font | font_face: font_display: 'swap' }}
+  {{ settings.type_accent_font | font_face: font_display: 'swap' }}
 
   :root {
     --font-primary--family: {{ settings.type_primary_font.family }}, {{ settings.type_primary_font.fallback_families }};
     --font-primary--style: {{ settings.type_primary_font.style }};
     --font-primary--weight: {{ settings.type_primary_font.weight }};
+    --font-display--family: {{ settings.type_display_font.family }}, {{ settings.type_display_font.fallback_families }};
+    --font-display--style: {{ settings.type_display_font.style }};
+    --font-display--weight: {{ settings.type_display_font.weight }};
+    --font-accent--family: {{ settings.type_accent_font.family }}, {{ settings.type_accent_font.fallback_families }};
+    --font-accent--style: {{ settings.type_accent_font.style }};
+    --font-accent--weight: {{ settings.type_accent_font.weight }};
+    --heading-scale: {{ settings.heading_scale | divided_by: 100.0 }};
+    {%- if settings.headings_uppercase %}
+    --heading-transform: uppercase;
+    {%- else %}
+    --heading-transform: none;
+    {%- endif %}
+    --heading-letter-spacing: {{ settings.heading_letter_spacing | divided_by: 100.0 }}em;
     --page-width: {{ settings.max_page_width }};
     --page-margin: {{ settings.min_page_margin }}px;
-    --color-background: {{ settings.background_color }};
-    --color-foreground: {{ settings.foreground_color }};
     --style-border-radius-inputs: {{ settings.input_corner_radius }}px;
+    --style-border-radius-buttons: {{ settings.button_corner_radius }}px;
+    --style-border-radius-cards: {{ settings.card_corner_radius }}px;
+    {%- if settings.button_uppercase %}
+    --button-transform: uppercase;
+    {%- else %}
+    --button-transform: none;
+    {%- endif %}
+    {%- if settings.animations_hover_zoom %}
+    --hover-zoom-scale: 1.05;
+    {%- else %}
+    --hover-zoom-scale: 1;
+    {%- endif %}
   }
+
+  {% for scheme in settings.color_schemes -%}
+  .color-{{ scheme.id }} {
+    --color-background: {{ scheme.settings.background.red }}, {{ scheme.settings.background.green }}, {{ scheme.settings.background.blue }};
+    {%- if scheme.settings.background_gradient != blank %}
+    --gradient-background: {{ scheme.settings.background_gradient }};
+    {%- else %}
+    --gradient-background: rgb(var(--color-background));
+    {%- endif %}
+    --color-foreground: {{ scheme.settings.text.red }}, {{ scheme.settings.text.green }}, {{ scheme.settings.text.blue }};
+    --color-button: {{ scheme.settings.button.red }}, {{ scheme.settings.button.green }}, {{ scheme.settings.button.blue }};
+    --color-button-label: {{ scheme.settings.button_label.red }}, {{ scheme.settings.button_label.green }}, {{ scheme.settings.button_label.blue }};
+    --color-link: {{ scheme.settings.secondary_button_label.red }}, {{ scheme.settings.secondary_button_label.green }}, {{ scheme.settings.secondary_button_label.blue }};
+    --color-shadow: {{ scheme.settings.shadow.red }}, {{ scheme.settings.shadow.green }}, {{ scheme.settings.shadow.blue }};
+    color: rgb(var(--color-foreground));
+    background-color: rgb(var(--color-background));
+  }
+  {%- endfor %}
 {% endstyle %}

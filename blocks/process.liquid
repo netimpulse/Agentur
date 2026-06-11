@@ -1,0 +1,173 @@
+{% doc %}
+  "How we work" band: numbered steps via CSS counters, vertical list
+  with hairlines or horizontal snap-scroll cards.
+  Accepts nested _process-step blocks.
+{% enddoc %}
+
+<div
+  class="band block-process color-{{ block.settings.color_scheme.id }} block-process--{{ block.settings.layout }}"
+  style="--band-pt: {{ block.settings.padding_top }}px; --band-pb: {{ block.settings.padding_bottom }}px;"
+  {{ block.shopify_attributes }}
+>
+  <div class="block-process__inner">
+    {% render 'block-heading',
+      eyebrow: block.settings.eyebrow,
+      index: block.settings.index,
+      heading: block.settings.heading,
+      text: block.settings.text
+    %}
+
+    <div class="block-process__list" role="list" {% if block.settings.layout == 'horizontal' %}tabindex="0" aria-label="{{ 'general.process.list_label' | t }}"{% endif %}>
+      {% content_for 'blocks' %}
+    </div>
+  </div>
+</div>
+
+{% stylesheet %}
+  .block-process__list {
+    counter-reset: process;
+  }
+
+  .block-process--vertical .block-process__list {
+    display: flex;
+    flex-direction: column;
+    border-top: 0.1rem solid rgba(var(--color-foreground), 0.18);
+  }
+
+  .block-process--horizontal .block-process__list {
+    display: flex;
+    gap: clamp(1.6rem, 2vw, 2.4rem);
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    padding-bottom: 1.2rem;
+    scrollbar-width: thin;
+  }
+
+  .block-process--horizontal .process-step {
+    flex: 0 0 min(36rem, 80vw);
+    scroll-snap-align: start;
+    border: 0.1rem solid rgba(var(--color-foreground), 0.18);
+    border-radius: var(--style-border-radius-cards);
+    padding: clamp(2rem, 3vw, 3.2rem);
+    flex-direction: column;
+    gap: 1.6rem;
+  }
+
+  .block-process--vertical .process-step {
+    border-bottom: 0.1rem solid rgba(var(--color-foreground), 0.18);
+    padding: clamp(2.4rem, 3vw, 4rem) 0;
+    gap: clamp(1.6rem, 4vw, 6.4rem);
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "t:blocks.process",
+  "blocks": [{ "type": "_process-step" }],
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "t:labels.eyebrow",
+      "default": "t:defaults.process_eyebrow"
+    },
+    {
+      "type": "text",
+      "id": "index",
+      "label": "t:labels.index",
+      "info": "t:info.index"
+    },
+    {
+      "type": "inline_richtext",
+      "id": "heading",
+      "label": "t:labels.heading",
+      "default": "t:defaults.process_heading"
+    },
+    {
+      "type": "richtext",
+      "id": "text",
+      "label": "t:labels.text"
+    },
+    {
+      "type": "select",
+      "id": "layout",
+      "label": "t:labels.layout",
+      "options": [
+        { "value": "vertical", "label": "t:options.direction.vertical" },
+        { "value": "horizontal", "label": "t:options.direction.horizontal" }
+      ],
+      "default": "vertical"
+    },
+    {
+      "type": "header",
+      "content": "t:general.style"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "t:labels.color_scheme",
+      "default": "scheme-1"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 160,
+      "step": 8,
+      "unit": "px",
+      "label": "t:labels.padding_top",
+      "default": 96
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 160,
+      "step": 8,
+      "unit": "px",
+      "label": "t:labels.padding_bottom",
+      "default": 96
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:blocks.process",
+      "category": "t:categories.agency",
+      "blocks": [
+        {
+          "type": "_process-step",
+          "settings": {
+            "title": "t:defaults.step_1_title",
+            "text": "t:defaults.step_1_text",
+            "tag": "t:defaults.step_1_tag"
+          }
+        },
+        {
+          "type": "_process-step",
+          "settings": {
+            "title": "t:defaults.step_2_title",
+            "text": "t:defaults.step_2_text",
+            "tag": "t:defaults.step_2_tag"
+          }
+        },
+        {
+          "type": "_process-step",
+          "settings": {
+            "title": "t:defaults.step_3_title",
+            "text": "t:defaults.step_3_text",
+            "tag": "t:defaults.step_3_tag"
+          }
+        },
+        {
+          "type": "_process-step",
+          "settings": {
+            "title": "t:defaults.step_4_title",
+            "text": "t:defaults.step_4_text",
+            "tag": "t:defaults.step_4_tag"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

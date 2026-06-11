@@ -1,0 +1,68 @@
+{% doc %}
+  Renders the standard section intro: mono eyebrow with index marker,
+  display heading and optional lead text.
+
+  @param {string} [eyebrow] - Small uppercase label
+  @param {string} [index] - Index number shown next to the eyebrow, e.g. '01'
+  @param {string} [heading] - Main heading
+  @param {string} [heading_tag] - HTML tag for the heading, defaults to 'h2'
+  @param {string} [heading_size] - 'h1' | 'h2' (default) | 'h3'
+  @param {string} [text] - Optional lead paragraph (richtext value allowed)
+  @param {string} [align] - 'left' (default) | 'center'
+
+  @example
+  {% render 'block-heading', eyebrow: block.settings.eyebrow, heading: block.settings.heading, index: '02' %}
+{% enddoc %}
+
+{%- liquid
+  assign tag = heading_tag | default: 'h2'
+  assign size = heading_size | default: 'h2'
+-%}
+
+{%- if eyebrow != blank or heading != blank or text != blank -%}
+  <div class="block-heading {% if align == 'center' %}block-heading--center{% endif %}">
+    {%- if eyebrow != blank -%}
+      <p class="eyebrow">
+        {%- if index != blank and settings.headings_index -%}
+          <span class="eyebrow__index">({{ index }})</span>
+        {%- endif -%}
+        {{ eyebrow }}
+      </p>
+    {%- endif -%}
+    {%- if heading != blank -%}
+      <{{ tag }} class="block-heading__title {{ size }}">{{ heading }}</{{ tag }}>
+    {%- endif -%}
+    {%- if text != blank -%}
+      <div class="block-heading__text">{{ text }}</div>
+    {%- endif -%}
+  </div>
+{%- endif -%}
+
+{% stylesheet %}
+  .block-heading {
+    display: flex;
+    flex-direction: column;
+    gap: 1.6rem;
+    margin-bottom: clamp(2.4rem, 4vw, 4.8rem);
+  }
+
+  .block-heading--center {
+    align-items: center;
+    text-align: center;
+  }
+
+  .block-heading__title {
+    max-width: 18ch;
+  }
+
+  .block-heading--center .block-heading__title {
+    max-width: 24ch;
+  }
+
+  .block-heading__text {
+    max-width: 56ch;
+    font-size: 1.7rem;
+    line-height: 1.6;
+    opacity: 0.85;
+  }
+{% endstylesheet %}

@@ -1,0 +1,175 @@
+{
+  "404": {
+    "title": "Seite nicht gefunden",
+    "text": "Diese Seite hat sich wohl etwas zu viel künstlerische Freiheit genommen. Zurück auf Kurs:",
+    "back_home": "Zur Startseite"
+  },
+  "general": {
+    "accessibility": {
+      "skip_to_content": "Zum Inhalt springen"
+    },
+    "pagination": {
+      "label": "Seitennavigation",
+      "page": "Seite {{ number }}"
+    },
+    "hero": {
+      "scroll": "Scrollen"
+    },
+    "navigation": {
+      "main": "Hauptnavigation",
+      "menu": "Menü"
+    },
+    "team": {
+      "profile_of": "Profil von {{ name }}",
+      "email_to": "E-Mail an {{ name }}"
+    },
+    "testimonials": {
+      "list_label": "Kundenstimmen",
+      "stars_label": "5 von 5 Sternen"
+    },
+    "process": {
+      "list_label": "Prozessschritte"
+    },
+    "payment": {
+      "method": "Zahlungsarten"
+    },
+    "page": "Seite"
+  },
+  "onboarding": {
+    "portfolio_blog_hint": "Wähle in den Block-Einstellungen einen Case-Study-Blog oder wechsle auf manuelle Projekte, um diese Section zu füllen.",
+    "blog_hint": "Wähle in den Block-Einstellungen einen Blog, um hier die neuesten Beiträge zu zeigen.",
+    "products_hint": "Wähle in den Block-Einstellungen eine Kategorie, um hier Produkte zu zeigen.",
+    "product_title": "Beispielprodukt",
+    "product_description": "Dies ist ein Platzhaltertext im Theme-Editor. Öffne eine echte Produktseite, um deine Inhalte zu sehen."
+  },
+  "blog": {
+    "insights": "Insights",
+    "all_articles": "Alle",
+    "filter_label": "Nach Thema filtern",
+    "empty": "Noch keine Beiträge — schau bald wieder vorbei.",
+    "read_more": "Weiterlesen",
+    "back_to_blog": "Zurück zu {{ blog }}",
+    "article_nav": "Weitere Beiträge",
+    "previous_article": "Zurück",
+    "next_article": "Weiter",
+    "comments_count": {
+      "one": "{{ count }} Kommentar",
+      "other": "{{ count }} Kommentare"
+    },
+    "comment_moderated": "Dein Kommentar wurde übermittelt und wird nach Freigabe sichtbar.",
+    "comment_success": "Dein Kommentar wurde veröffentlicht.",
+    "comment_form_title": "Kommentar schreiben",
+    "comment_form_name": "Name",
+    "comment_form_email": "E-Mail",
+    "comment_form_body": "Kommentar",
+    "comment_form_submit": "Kommentar senden"
+  },
+  "case_study": {
+    "label": "Case Study",
+    "client": "Kunde",
+    "industry": "Branche",
+    "year": "Jahr",
+    "services": "Leistungen",
+    "website": "Website",
+    "back_to_overview": "Zurück zu allen Projekten",
+    "next_project": "Nächstes Projekt"
+  },
+  "contact": {
+    "details": {
+      "email": "E-Mail",
+      "phone": "Telefon",
+      "address": "Studio",
+      "hours": "Erreichbarkeit"
+    },
+    "form": {
+      "name": "Name",
+      "email": "E-Mail",
+      "phone": "Telefon (optional)",
+      "company": "Unternehmen",
+      "budget": "Projektbudget",
+      "budget_placeholder": "Bereich wählen",
+      "message": "Erzähl uns von deinem Projekt",
+      "send": "Anfrage senden",
+      "post_success": "Danke für deine Anfrage. Wir melden uns innerhalb eines Werktags.",
+      "error_heading": "Bitte korrigiere Folgendes:"
+    }
+  },
+  "newsletter": {
+    "success": "Danke für deine Anmeldung!",
+    "email": "E-Mail",
+    "email_placeholder": "deine@email.de",
+    "submit": "Abonnieren"
+  },
+  "cart": {
+    "title": "Warenkorb",
+    "items_count": {
+      "one": "{{ count }} Artikel",
+      "other": "{{ count }} Artikel"
+    },
+    "empty": "Dein Warenkorb ist leer.",
+    "continue_shopping": "Weiter stöbern",
+    "checkout": "Zur Kasse",
+    "update": "Warenkorb aktualisieren",
+    "remove": "Entfernen",
+    "note": "Bestellnotiz",
+    "note_placeholder": "Gibt es etwas, das wir wissen sollten?",
+    "subtotal": "Zwischensumme",
+    "taxes_and_shipping": "Steuern und Versand werden im Checkout berechnet.",
+    "quantity_label": "Menge für {{ product }}",
+    "decrease": "Menge verringern für {{ product }}",
+    "increase": "Menge erhöhen für {{ product }}",
+    "headings": {
+      "product": "Produkt",
+      "quantity": "Menge",
+      "total": "Summe"
+    }
+  },
+  "collections": {
+    "title": "Kategorien",
+    "products_count": {
+      "one": "{{ count }} Produkt",
+      "other": "{{ count }} Produkte"
+    },
+    "sort_by": "Sortieren nach",
+    "apply": "Anwenden",
+    "empty": "In dieser Kategorie gibt es noch keine Produkte."
+  },
+  "products": {
+    "price": {
+      "from": "Ab {{ price }}"
+    },
+    "product": {
+      "add_to_cart": "In den Warenkorb",
+      "sold_out": "Ausverkauft",
+      "unavailable": "Nicht verfügbar",
+      "quantity": "Menge",
+      "decrease_quantity": "Menge verringern",
+      "increase_quantity": "Menge erhöhen",
+      "include_taxes": "Inkl. MwSt.",
+      "shipping_policy_html": "<a href=\"{{ link }}\">Versand</a> wird im Checkout berechnet.",
+      "share": "Per E-Mail teilen"
+    }
+  },
+  "search": {
+    "title": "Suche",
+    "placeholder": "Projekte, Beiträge oder Leistungen suchen",
+    "submit": "Suchen",
+    "no_results": "Keine Ergebnisse für „{{ terms }}“. Versuch es mit einem anderen Begriff.",
+    "results_for": {
+      "one": "{{ count }} Ergebnis für „{{ terms }}“",
+      "other": "{{ count }} Ergebnisse für „{{ terms }}“"
+    }
+  },
+  "password": {
+    "title": "Hier entsteht etwas Neues",
+    "password": "Passwort",
+    "enter": "Öffnen"
+  },
+  "gift_card": {
+    "add_to_apple_wallet": "Zu Apple Wallet hinzufügen",
+    "card": "Geschenkgutschein",
+    "expired": "Dieser Gutschein ist abgelaufen",
+    "expires_on": "Gültig bis {{ expires_on }}",
+    "use_at_checkout": "Diesen Gutschein im Checkout einlösen"
+  }
+}

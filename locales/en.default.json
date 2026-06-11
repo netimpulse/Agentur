@@ -1,34 +1,169 @@
 {
   "404": {
-    "title": "404",
-    "not_found": "Page not found.",
-    "back_to_shopping": "Back to shopping"
+    "title": "Page not found",
+    "text": "Looks like this page took some creative liberty. Let's get you back on track.",
+    "back_home": "Back to homepage"
+  },
+  "general": {
+    "accessibility": {
+      "skip_to_content": "Skip to content"
+    },
+    "pagination": {
+      "label": "Pagination",
+      "page": "Page {{ number }}"
+    },
+    "hero": {
+      "scroll": "Scroll"
+    },
+    "navigation": {
+      "main": "Main navigation",
+      "menu": "Menu"
+    },
+    "team": {
+      "profile_of": "Profile of {{ name }}",
+      "email_to": "Email {{ name }}"
+    },
+    "testimonials": {
+      "list_label": "Testimonials",
+      "stars_label": "5 out of 5 stars"
+    },
+    "process": {
+      "list_label": "Process steps"
+    },
+    "payment": {
+      "method": "Payment methods"
+    },
+    "page": "Page"
+  },
+  "onboarding": {
+    "portfolio_blog_hint": "Select a case study blog in the block settings or switch to manual projects to fill this section.",
+    "blog_hint": "Select a blog in the block settings to show your latest posts here.",
+    "products_hint": "Select a collection in the block settings to show products here.",
+    "product_title": "Example product",
+    "product_description": "This is a placeholder description shown in the theme editor. Open a real product page to see your content."
   },
   "blog": {
-    "article_comments": "Comments",
-    "article_metadata_html": "{{ date }} by {{ author }}",
-    "comment_form_body": "Comment",
-    "comment_form_email": "Email",
+    "insights": "Insights",
+    "all_articles": "All",
+    "filter_label": "Filter by topic",
+    "empty": "No articles yet — check back soon.",
+    "read_more": "Read more",
+    "back_to_blog": "Back to {{ blog }}",
+    "article_nav": "More articles",
+    "previous_article": "Previous",
+    "next_article": "Next",
+    "comments_count": {
+      "one": "{{ count }} comment",
+      "other": "{{ count }} comments"
+    },
+    "comment_moderated": "Your comment was posted successfully. It will be visible after approval.",
+    "comment_success": "Your comment was posted successfully.",
+    "comment_form_title": "Leave a comment",
     "comment_form_name": "Name",
-    "comment_form_submit": "Post",
-    "comment_form_title": "Add a comment"
+    "comment_form_email": "Email",
+    "comment_form_body": "Comment",
+    "comment_form_submit": "Post comment"
+  },
+  "case_study": {
+    "label": "Case study",
+    "client": "Client",
+    "industry": "Industry",
+    "year": "Year",
+    "services": "Services",
+    "website": "Website",
+    "back_to_overview": "Back to all projects",
+    "next_project": "Next project"
+  },
+  "contact": {
+    "details": {
+      "email": "Email",
+      "phone": "Phone",
+      "address": "Studio",
+      "hours": "Hours"
+    },
+    "form": {
+      "name": "Name",
+      "email": "Email",
+      "phone": "Phone (optional)",
+      "company": "Company",
+      "budget": "Project budget",
+      "budget_placeholder": "Select a range",
+      "message": "Tell us about your project",
+      "send": "Send inquiry",
+      "post_success": "Thanks for reaching out. We'll get back to you within one business day.",
+      "error_heading": "Please correct the following:"
+    }
+  },
+  "newsletter": {
+    "success": "Thanks for subscribing!",
+    "email": "Email",
+    "email_placeholder": "your@email.com",
+    "submit": "Subscribe"
   },
   "cart": {
-    "checkout": "Checkout",
     "title": "Cart",
-    "update": "Update",
-    "remove": "Remove"
-  },
-  "customers": {
-    "login": {
-      "email": "Email",
-      "password": "Password",
-      "submit": "Sign in",
-      "title": "Login"
+    "items_count": {
+      "one": "{{ count }} item",
+      "other": "{{ count }} items"
+    },
+    "empty": "Your cart is empty.",
+    "continue_shopping": "Continue shopping",
+    "checkout": "Checkout",
+    "update": "Update cart",
+    "remove": "Remove",
+    "note": "Order note",
+    "note_placeholder": "Anything we should know?",
+    "subtotal": "Subtotal",
+    "taxes_and_shipping": "Taxes and shipping calculated at checkout.",
+    "quantity_label": "Quantity for {{ product }}",
+    "decrease": "Decrease quantity for {{ product }}",
+    "increase": "Increase quantity for {{ product }}",
+    "headings": {
+      "product": "Product",
+      "quantity": "Quantity",
+      "total": "Total"
     }
   },
   "collections": {
-    "title": "Collections"
+    "title": "Collections",
+    "products_count": {
+      "one": "{{ count }} product",
+      "other": "{{ count }} products"
+    },
+    "sort_by": "Sort by",
+    "apply": "Apply",
+    "empty": "No products in this collection yet."
+  },
+  "products": {
+    "price": {
+      "from": "From {{ price }}"
+    },
+    "product": {
+      "add_to_cart": "Add to cart",
+      "sold_out": "Sold out",
+      "unavailable": "Unavailable",
+      "quantity": "Quantity",
+      "decrease_quantity": "Decrease quantity",
+      "increase_quantity": "Increase quantity",
+      "include_taxes": "Tax included.",
+      "shipping_policy_html": "<a href=\"{{ link }}\">Shipping</a> calculated at checkout.",
+      "share": "Share via email"
+    }
+  },
+  "search": {
+    "title": "Search",
+    "placeholder": "Search projects, articles or services",
+    "submit": "Search",
+    "no_results": "No results found for \"{{ terms }}\". Try a different search.",
+    "results_for": {
+      "one": "{{ count }} result for \"{{ terms }}\"",
+      "other": "{{ count }} results for \"{{ terms }}\""
+    }
+  },
+  "password": {
+    "title": "Something new is coming",
+    "password": "Password",
+    "enter": "Enter"
   },
   "gift_card": {
     "add_to_apple_wallet": "Add to Apple Wallet",
@@ -36,17 +171,5 @@
     "expired": "This gift card has expired",
     "expires_on": "Expires on {{ expires_on }}",
     "use_at_checkout": "Use this gift card at checkout"
-  },
-  "password": {
-    "title": "This shop is private",
-    "password": "Password",
-    "enter": "Enter"
-  },
-  "search": {
-    "title": "Search",
-    "placeholder": "Search articles, pages, or products",
-    "submit": "Search",
-    "no_results_html": "No results found for {{ terms }}",
-    "results_for_html": "{{ count }} results found for {{ terms }}"
   }
 }

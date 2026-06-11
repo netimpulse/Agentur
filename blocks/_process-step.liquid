@@ -1,0 +1,95 @@
+{% doc %}
+  Single step inside the process block. Numbering is automatic
+  via CSS counters.
+{% enddoc %}
+
+<div class="process-step reveal" role="listitem" {{ block.shopify_attributes }}>
+  <span class="process-step__number" aria-hidden="true"></span>
+
+  <div class="process-step__main">
+    <div class="process-step__head">
+      {%- if block.settings.title != blank -%}
+        <h3 class="process-step__title h3">{{ block.settings.title }}</h3>
+      {%- endif -%}
+      {%- if block.settings.tag != blank -%}
+        <span class="pill">{{ block.settings.tag }}</span>
+      {%- endif -%}
+    </div>
+    {%- if block.settings.text != blank -%}
+      <div class="process-step__text">{{ block.settings.text }}</div>
+    {%- endif -%}
+  </div>
+</div>
+
+{% stylesheet %}
+  .process-step {
+    display: flex;
+    counter-increment: process;
+  }
+
+  .process-step__number::before {
+    content: counter(process, decimal-leading-zero);
+    font-family: var(--font-display--family);
+    font-weight: var(--font-display--weight);
+    font-size: calc(clamp(2.8rem, 4vw, 4.8rem) * var(--heading-scale));
+    line-height: 1;
+    opacity: 0.25;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .process-step__main {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 1.2rem;
+  }
+
+  .process-step__head {
+    display: flex;
+    align-items: center;
+    gap: 1.6rem;
+    flex-wrap: wrap;
+    justify-content: space-between;
+  }
+
+  .process-step__title {
+    margin: 0;
+  }
+
+  .process-step__text {
+    max-width: 60ch;
+    line-height: 1.65;
+    opacity: 0.9;
+  }
+
+  .process-step__text > * + * {
+    margin-block-start: 1rem;
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "t:blocks.process_step",
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "label": "t:labels.title",
+      "default": "t:defaults.step_1_title"
+    },
+    {
+      "type": "richtext",
+      "id": "text",
+      "label": "t:labels.text",
+      "default": "t:defaults.step_1_text"
+    },
+    {
+      "type": "text",
+      "id": "tag",
+      "label": "t:labels.tag",
+      "info": "t:info.step_tag"
+    }
+  ]
+}
+{% endschema %}

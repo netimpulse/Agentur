@@ -1,0 +1,81 @@
+{% comment %}
+  Complete "Team" page composition: intro, large team grid,
+  KPIs and CTA.
+{% endcomment %}
+
+{% content_for 'blocks' %}
+
+{% schema %}
+{
+  "name": "t:sections.team_page",
+  "blocks": [{ "type": "@theme" }],
+  "settings": [],
+  "disabled_on": {
+    "groups": ["header", "footer"]
+  },
+  "presets": [
+    {
+      "name": "t:sections.team_page",
+      "category": "t:categories.pages",
+      "blocks": [
+        {
+          "type": "hero",
+          "settings": {
+            "layout": "statement",
+            "full_height": false,
+            "status_text": "",
+            "eyebrow": "t:defaults.team_eyebrow",
+            "heading": "t:defaults.team_page_heading",
+            "text": "t:defaults.team_page_text",
+            "button_label": "",
+            "button_label_2": "",
+            "show_scroll_hint": false,
+            "color_scheme": "scheme-1",
+            "padding_top": 96,
+            "padding_bottom": 48
+          }
+        },
+        {
+          "type": "team",
+          "settings": {
+            "eyebrow": "",
+            "heading": "",
+            "columns": 3,
+            "color_scheme": "scheme-1",
+            "padding_top": 24
+          },
+          "blocks": [
+            { "type": "_team-member", "settings": { "name": "t:defaults.member_1_name", "role": "t:defaults.member_1_role" } },
+            { "type": "_team-member", "settings": { "name": "t:defaults.member_2_name", "role": "t:defaults.member_2_role" } },
+            { "type": "_team-member", "settings": { "name": "t:defaults.member_3_name", "role": "t:defaults.member_3_role" } },
+            { "type": "_team-member", "settings": { "name": "t:defaults.member_4_name", "role": "t:defaults.member_4_role" } },
+            { "type": "_team-member", "settings": { "name": "t:defaults.member_5_name", "role": "t:defaults.member_5_role" } },
+            { "type": "_team-member", "settings": { "name": "t:defaults.member_6_name", "role": "t:defaults.member_6_role" } }
+          ]
+        },
+        {
+          "type": "stats",
+          "settings": {
+            "color_scheme": "scheme-2"
+          },
+          "blocks": [
+            { "type": "_stat", "settings": { "value": "15", "suffix": "+", "label": "t:defaults.stat_4_label" } },
+            { "type": "_stat", "settings": { "value": "8", "suffix": "", "label": "t:defaults.stat_5_label" } },
+            { "type": "_stat", "settings": { "value": "4", "suffix": "", "label": "t:defaults.stat_6_label" } },
+            { "type": "_stat", "settings": { "value": "100", "suffix": "%", "label": "t:defaults.stat_7_label" } }
+          ]
+        },
+        {
+          "type": "cta",
+          "settings": {
+            "eyebrow": "t:defaults.careers_eyebrow",
+            "heading": "t:defaults.careers_heading",
+            "button_label": "t:defaults.button_careers",
+            "color_scheme": "scheme-3"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,79 @@
+{% doc %}
+  Single button block.
+{% enddoc %}
+
+<div class="block-button block-button--{{ block.settings.alignment }}" {{ block.shopify_attributes }}>
+  {% render 'button',
+    label: block.settings.label,
+    url: block.settings.link,
+    style: block.settings.style,
+    external: block.settings.external
+  %}
+</div>
+
+{% stylesheet %}
+  .block-button {
+    display: flex;
+  }
+
+  .block-button--center {
+    justify-content: center;
+  }
+
+  .block-button--right {
+    justify-content: flex-end;
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "t:blocks.button",
+  "settings": [
+    {
+      "type": "text",
+      "id": "label",
+      "label": "t:labels.button_label",
+      "default": "t:defaults.button_label"
+    },
+    {
+      "type": "url",
+      "id": "link",
+      "label": "t:labels.button_link"
+    },
+    {
+      "type": "select",
+      "id": "style",
+      "label": "t:labels.button_style",
+      "options": [
+        { "value": "primary", "label": "t:options.button_style.primary" },
+        { "value": "secondary", "label": "t:options.button_style.secondary" },
+        { "value": "link", "label": "t:options.button_style.link" }
+      ],
+      "default": "primary"
+    },
+    {
+      "type": "checkbox",
+      "id": "external",
+      "label": "t:labels.open_new_tab",
+      "default": false
+    },
+    {
+      "type": "select",
+      "id": "alignment",
+      "label": "t:labels.alignment",
+      "options": [
+        { "value": "left", "label": "t:options.alignment.left" },
+        { "value": "center", "label": "t:options.alignment.center" },
+        { "value": "right", "label": "t:options.alignment.right" }
+      ],
+      "default": "left"
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:blocks.button",
+      "category": "t:categories.basic"
+    }
+  ]
+}
+{% endschema %}

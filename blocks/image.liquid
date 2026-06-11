@@ -1,0 +1,125 @@
+{% doc %}
+  Image block with aspect ratio, width and caption controls.
+{% enddoc %}
+
+{%- liquid
+  assign img_alt = block.settings.image.alt | default: block.settings.caption | escape
+-%}
+
+<figure
+  class="block-image block-image--{{ block.settings.width }} reveal"
+  {{ block.shopify_attributes }}
+>
+  <div class="block-image__frame block-image__frame--{{ block.settings.ratio }}">
+    {%- if block.settings.image != blank -%}
+      {{ block.settings.image | image_url: width: 2600 | image_tag: alt: img_alt, loading: 'lazy', sizes: '(min-width: 990px) 90vw, 100vw', widths: '550, 750, 1100, 1500, 2000, 2600' }}
+    {%- else -%}
+      <div class="placeholder-media">{{ 'image' | placeholder_svg_tag }}</div>
+    {%- endif -%}
+  </div>
+  {%- if block.settings.caption != blank -%}
+    <figcaption class="block-image__caption meta-value">{{ block.settings.caption }}</figcaption>
+  {%- endif -%}
+</figure>
+
+{% stylesheet %}
+  .block-image {
+    margin: 0;
+  }
+
+  .block-image--full {
+    grid-column: 1 / -1;
+  }
+
+  .block-image__frame {
+    overflow: hidden;
+    border-radius: var(--style-border-radius-cards);
+  }
+
+  .block-image--full .block-image__frame {
+    border-radius: 0;
+  }
+
+  .block-image__frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .block-image__frame--natural img {
+    height: auto;
+  }
+
+  .block-image__frame--landscape {
+    aspect-ratio: 16 / 9;
+  }
+
+  .block-image__frame--portrait {
+    aspect-ratio: 3 / 4;
+  }
+
+  .block-image__frame--square {
+    aspect-ratio: 1;
+  }
+
+  .block-image__frame--wide {
+    aspect-ratio: 21 / 9;
+  }
+
+  .block-image__caption {
+    display: block;
+    margin-top: 1rem;
+    opacity: 0.7;
+  }
+
+  .block-image--full .block-image__caption {
+    padding: 0 var(--page-margin);
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "t:blocks.image",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "t:labels.image"
+    },
+    {
+      "type": "select",
+      "id": "ratio",
+      "label": "t:labels.aspect_ratio",
+      "options": [
+        { "value": "natural", "label": "t:options.ratio.natural" },
+        { "value": "landscape", "label": "t:options.ratio.landscape" },
+        { "value": "wide", "label": "t:options.ratio.wide" },
+        { "value": "portrait", "label": "t:options.ratio.portrait" },
+        { "value": "square", "label": "t:options.ratio.square" }
+      ],
+      "default": "natural"
+    },
+    {
+      "type": "select",
+      "id": "width",
+      "label": "t:labels.width",
+      "options": [
+        { "value": "content", "label": "t:options.width.normal" },
+        { "value": "full", "label": "t:options.width.full" }
+      ],
+      "default": "content"
+    },
+    {
+      "type": "text",
+      "id": "caption",
+      "label": "t:labels.caption"
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:blocks.image",
+      "category": "t:categories.basic"
+    }
+  ]
+}
+{% endschema %}

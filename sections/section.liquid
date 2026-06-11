@@ -1,0 +1,24 @@
+{% comment %}
+  Flexible canvas section: accepts every public theme block.
+  Component blocks (hero, services, portfolio, …) render as
+  full-width bands; simple blocks stay in the content column.
+{% endcomment %}
+
+{% content_for 'blocks' %}
+
+{% schema %}
+{
+  "name": "t:general.section",
+  "blocks": [{ "type": "@theme" }],
+  "settings": [],
+  "disabled_on": {
+    "groups": ["header", "footer"]
+  },
+  "presets": [
+    {
+      "name": "t:general.section",
+      "category": "t:categories.basic"
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,51 @@
+{% comment %}
+  Complete "Contact" page composition: contact form with agency info,
+  marquee and FAQ.
+{% endcomment %}
+
+{% content_for 'blocks' %}
+
+{% schema %}
+{
+  "name": "t:sections.contact_page",
+  "blocks": [{ "type": "@theme" }],
+  "settings": [],
+  "disabled_on": {
+    "groups": ["header", "footer"]
+  },
+  "presets": [
+    {
+      "name": "t:sections.contact_page",
+      "category": "t:categories.pages",
+      "blocks": [
+        {
+          "type": "contact-form",
+          "settings": {
+            "index": "01",
+            "color_scheme": "scheme-1"
+          }
+        },
+        {
+          "type": "marquee",
+          "settings": {
+            "color_scheme": "scheme-3",
+            "size": "small"
+          }
+        },
+        {
+          "type": "faq",
+          "settings": {
+            "index": "02",
+            "color_scheme": "scheme-1"
+          },
+          "blocks": [
+            { "type": "_faq-item", "settings": { "question": "t:defaults.faq_1_q", "answer": "t:defaults.faq_a" } },
+            { "type": "_faq-item", "settings": { "question": "t:defaults.faq_2_q", "answer": "t:defaults.faq_a" } },
+            { "type": "_faq-item", "settings": { "question": "t:defaults.faq_3_q", "answer": "t:defaults.faq_a" } }
+          ]
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

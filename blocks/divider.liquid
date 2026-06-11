@@ -1,0 +1,41 @@
+{% doc %}
+  Hairline divider, content width or full bleed.
+{% enddoc %}
+
+<hr
+  class="block-divider {% if block.settings.width == 'full' %}bleed{% endif %}"
+  {{ block.shopify_attributes }}
+>
+
+{% stylesheet %}
+  .block-divider {
+    border: none;
+    border-top: 0.1rem solid rgba(var(--color-foreground), 0.18);
+    margin: 0;
+    width: 100%;
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "t:blocks.divider",
+  "settings": [
+    {
+      "type": "select",
+      "id": "width",
+      "label": "t:labels.width",
+      "options": [
+        { "value": "content", "label": "t:options.width.normal" },
+        { "value": "full", "label": "t:options.width.full" }
+      ],
+      "default": "content"
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:blocks.divider",
+      "category": "t:categories.basic"
+    }
+  ]
+}
+{% endschema %}

@@ -1,37 +1,354 @@
 {% comment %}
-  This section is used in the cart template to render /cart page with an
-  overview of the items in customer's cart.
-
-  https://shopify.dev/docs/storefronts/themes/architecture/templates/cart
+  Main cart section: two-column layout with line items and a sticky
+  summary sidebar, quantity steppers, order note and empty state.
 {% endcomment %}
 
-<h1>{{ 'cart.title' | t }}</h1>
+<div
+  class="main-cart color-{{ section.settings.color_scheme.id }}"
+  style="--band-pt: {{ section.settings.padding_top }}px; --band-pb: {{ section.settings.padding_bottom }}px;"
+>
+  <div class="main-cart__inner">
+    <header class="main-cart__header">
+      <h1 class="h1">{{ 'cart.title' | t }}</h1>
+      {%- if cart.item_count > 0 -%}
+        <span class="meta-value">{{ 'cart.items_count' | t: count: cart.item_count }}</span>
+      {%- endif -%}
+    </header>
 
-<form action="{{ routes.cart_url }}" method="post">
-  <table>
-    {% for item in cart.items %}
-      <tr>
-        <td>
-          {% render 'image', image: item.image, url: item.url %}
-        </td>
-        <td>
-          <p>{{ item.product.title }}</p>
-          {{ 'cart.remove' | t | link_to: item.url_to_remove }}
-        </td>
-        <td>
-          <input type="text" name="updates[]" value="{{ item.quantity }}">
-          <input type="submit" value="{{ 'cart.update' | t }}">
-        </td>
-      </tr>
-    {% endfor %}
-  </table>
+    {%- if cart.item_count == 0 -%}
+      <div class="main-cart__empty">
+        <p class="h3">{{ 'cart.empty' | t }}</p>
+        {%- assign continue_label = 'cart.continue_shopping' | t -%}
+        {% render 'button', label: continue_label, url: routes.all_products_collection_url, style: 'primary' %}
+      </div>
+    {%- else -%}
+      <form action="{{ routes.cart_url }}" method="post" class="main-cart__form">
+        <div class="main-cart__items" data-cart-quantity>
+          <div class="main-cart__row main-cart__row--head" aria-hidden="true">
+            <span class="meta-label">{{ 'cart.headings.product' | t }}</span>
+            <span class="meta-label">{{ 'cart.headings.quantity' | t }}</span>
+            <span class="meta-label main-cart__col-total">{{ 'cart.headings.total' | t }}</span>
+          </div>
 
-  <input type="submit" name="checkout" value="{{ 'cart.checkout' | t }}">
-</form>
+          {%- for item in cart.items -%}
+            <div class="main-cart__row">
+              <div class="main-cart__product">
+                <a class="main-cart__thumb" href="{{ item.url }}" tabindex="-1" aria-hidden="true">
+                  {%- if item.image != blank -%}
+                    {%- assign item_alt = item.image.alt | default: item.product.title | escape -%}
+                    {{ item.image | image_url: width: 240, height: 300, crop: 'center' | image_tag: alt: item_alt, loading: 'lazy', widths: '120, 240' }}
+                  {%- else -%}
+                    <div class="placeholder-media">{{ 'product-1' | placeholder_svg_tag }}</div>
+                  {%- endif -%}
+                </a>
+                <div class="main-cart__details">
+                  <a class="main-cart__title" href="{{ item.url }}">{{ item.product.title }}</a>
+                  {%- unless item.product.has_only_default_variant -%}
+                    <span class="meta-value">{{ item.variant.title }}</span>
+                  {%- endunless -%}
+                  {%- for property in item.properties -%}
+                    {%- assign prop_first = property.first | slice: 0 -%}
+                    {%- if property.last != blank and prop_first != '_' -%}
+                      <span class="meta-value">{{ property.first }}: {{ property.last }}</span>
+                    {%- endif -%}
+                  {%- endfor -%}
+                  <span class="main-cart__unit-price meta-value">{{ item.final_price | money }}</span>
+                  {%- if item.line_level_discount_allocations.size > 0 -%}
+                    {%- for discount in item.line_level_discount_allocations -%}
+                      <span class="pill">{{ discount.discount_application.title }}</span>
+                    {%- endfor -%}
+                  {%- endif -%}
+                  <a class="main-cart__remove meta-value" href="{{ item.url_to_remove }}">
+                    {{ 'cart.remove' | t }}
+                  </a>
+                </div>
+              </div>
+
+              <div class="main-cart__quantity">
+                <label class="visually-hidden" for="CartQty-{{ item.index | plus: 1 }}">
+                  {{ 'cart.quantity_label' | t: product: item.product.title }}
+                </label>
+                <quantity-input class="quantity-stepper">
+                  <button type="button" data-step="-1" aria-label="{{ 'cart.decrease' | t: product: item.product.title }}">
+                    {% render 'icon', name: 'minus' %}
+                  </button>
+                  <input
+                    type="number"
+                    id="CartQty-{{ item.index | plus: 1 }}"
+                    name="updates[]"
+                    value="{{ item.quantity }}"
+                    min="0"
+                    inputmode="numeric"
+                  >
+                  <button type="button" data-step="1" aria-label="{{ 'cart.increase' | t: product: item.product.title }}">
+                    {% render 'icon', name: 'plus' %}
+                  </button>
+                </quantity-input>
+              </div>
+
+              <div class="main-cart__line-total">
+                {{ item.final_line_price | money }}
+              </div>
+            </div>
+          {%- endfor -%}
+        </div>
+
+        <aside class="main-cart__summary">
+          {%- if section.settings.show_note -%}
+            <details class="main-cart__note">
+              <summary class="meta-label">{{ 'cart.note' | t }}</summary>
+              <label class="visually-hidden" for="CartNote-{{ section.id }}">{{ 'cart.note' | t }}</label>
+              <textarea
+                class="field__input"
+                id="CartNote-{{ section.id }}"
+                name="note"
+                rows="3"
+                placeholder="{{ 'cart.note_placeholder' | t }}"
+              >{{ cart.note }}</textarea>
+            </details>
+          {%- endif -%}
+
+          {%- if cart.cart_level_discount_applications.size > 0 -%}
+            <div class="main-cart__discounts">
+              {%- for discount in cart.cart_level_discount_applications -%}
+                <div class="main-cart__summary-row">
+                  <span class="pill">{{ discount.title }}</span>
+                  <span>-{{ discount.total_allocated_amount | money }}</span>
+                </div>
+              {%- endfor -%}
+            </div>
+          {%- endif -%}
+
+          <div class="main-cart__summary-row main-cart__summary-row--total">
+            <span class="h5">{{ 'cart.subtotal' | t }}</span>
+            <span class="h5">{{ cart.total_price | money }}</span>
+          </div>
+          <p class="main-cart__taxes meta-value">{{ 'cart.taxes_and_shipping' | t }}</p>
+
+          <noscript>
+            <button type="submit" name="update" class="btn btn--secondary main-cart__update">
+              <span>{{ 'cart.update' | t }}</span>
+            </button>
+          </noscript>
+
+          <button type="submit" name="checkout" class="btn btn--primary main-cart__checkout">
+            <span>{{ 'cart.checkout' | t }}</span>
+            {%- if settings.button_arrows -%}
+              {% render 'icon', name: 'arrow-up-right' %}
+            {%- endif -%}
+          </button>
+        </aside>
+      </form>
+    {%- endif -%}
+  </div>
+</div>
+
+{% stylesheet %}
+  .main-cart {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: var(--content-grid);
+    padding-top: var(--band-pt, 6.4rem);
+    padding-bottom: var(--band-pb, 9.6rem);
+  }
+
+  .main-cart > * {
+    grid-column: 2;
+  }
+
+  .main-cart__header {
+    display: flex;
+    align-items: baseline;
+    gap: 1.6rem;
+    margin-bottom: clamp(2.4rem, 4vw, 4rem);
+  }
+
+  .main-cart__empty {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 2.4rem;
+    padding: clamp(4rem, 8vw, 9.6rem) 0;
+  }
+
+  .main-cart__form {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 38rem;
+    gap: clamp(2.4rem, 4vw, 6.4rem);
+    align-items: start;
+  }
+
+  .main-cart__row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto auto;
+    gap: 1.6rem 2.4rem;
+    align-items: center;
+    padding: 2rem 0;
+    border-bottom: 0.1rem solid rgba(var(--color-foreground), 0.18);
+  }
+
+  .main-cart__row--head {
+    padding: 0 0 1.2rem;
+  }
+
+  .main-cart__col-total {
+    text-align: right;
+  }
+
+  .main-cart__product {
+    display: flex;
+    gap: 1.6rem;
+    align-items: flex-start;
+    min-width: 0;
+  }
+
+  .main-cart__thumb {
+    flex: none;
+    width: 9.6rem;
+    border-radius: var(--style-border-radius-cards);
+    overflow: hidden;
+    background: rgba(var(--color-foreground), 0.06);
+  }
+
+  .main-cart__thumb img {
+    width: 100%;
+    height: auto;
+  }
+
+  .main-cart__details {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+    min-width: 0;
+  }
+
+  .main-cart__title {
+    color: rgb(var(--color-foreground));
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 1.6rem;
+  }
+
+  .main-cart__title:hover {
+    text-decoration: underline;
+    text-underline-offset: 0.3rem;
+  }
+
+  .main-cart__remove {
+    color: rgb(var(--color-foreground));
+    opacity: 0.6;
+    margin-top: 0.4rem;
+  }
+
+  .main-cart__line-total {
+    font-family: var(--font-accent--family);
+    font-size: 1.5rem;
+    text-align: right;
+    min-width: 8rem;
+  }
+
+  .main-cart__summary {
+    position: sticky;
+    top: calc(var(--header-height, 7.2rem) + 2.4rem);
+    display: flex;
+    flex-direction: column;
+    gap: 1.6rem;
+    border: 0.1rem solid rgba(var(--color-foreground), 0.18);
+    border-radius: var(--style-border-radius-cards);
+    padding: clamp(2rem, 3vw, 3.2rem);
+  }
+
+  .main-cart__note summary {
+    cursor: pointer;
+    padding-bottom: 1rem;
+  }
+
+  .main-cart__summary-row {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1.6rem;
+  }
+
+  .main-cart__summary-row--total {
+    border-top: 0.1rem solid rgba(var(--color-foreground), 0.18);
+    padding-top: 1.6rem;
+  }
+
+  .main-cart__taxes {
+    margin: 0;
+    opacity: 0.6;
+  }
+
+  .main-cart__checkout {
+    width: 100%;
+  }
+
+  @media screen and (max-width: 989px) {
+    .main-cart__form {
+      grid-template-columns: 1fr;
+    }
+
+    .main-cart__summary {
+      position: static;
+    }
+  }
+
+  @media screen and (max-width: 599px) {
+    .main-cart__row {
+      grid-template-columns: 1fr auto;
+    }
+
+    .main-cart__row--head {
+      display: none;
+    }
+
+    .main-cart__line-total {
+      grid-column: 2;
+      text-align: right;
+    }
+  }
+{% endstylesheet %}
 
 {% schema %}
 {
   "name": "t:general.cart",
-  "settings": []
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "show_note",
+      "label": "t:labels.show_cart_note",
+      "default": true
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "t:labels.color_scheme",
+      "default": "scheme-1"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 160,
+      "step": 8,
+      "unit": "px",
+      "label": "t:labels.padding_top",
+      "default": 64
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 160,
+      "step": 8,
+      "unit": "px",
+      "label": "t:labels.padding_bottom",
+      "default": 96
+    }
+  ],
+  "disabled_on": {
+    "groups": ["header", "footer"]
+  }
 }
 {% endschema %}

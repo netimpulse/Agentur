@@ -1,16 +1,333 @@
-/*
- * ------------------------------------------------------------
- * IMPORTANT: The contents of this file are auto-generated.
- *
- * This file may be updated by the Shopify admin theme editor
- * or related systems. Please exercise caution as any changes
- * made to this file may be overwritten.
- * ------------------------------------------------------------
- */
 {
   "sections": {
     "main": {
-      "type": "hello-world",
+      "type": "landing-page",
+      "blocks": {
+        "hero": {
+          "type": "hero",
+          "settings": {
+            "layout": "statement",
+            "full_height": true,
+            "color_scheme": "scheme-1",
+            "padding_top": 48,
+            "padding_bottom": 48
+          }
+        },
+        "logos": {
+          "type": "logo-list",
+          "settings": {
+            "layout": "marquee",
+            "color_scheme": "scheme-1",
+            "padding_top": 32,
+            "padding_bottom": 48
+          },
+          "blocks": {
+            "logo_1": {
+              "type": "_logo",
+              "settings": {
+                "label": "Studio One"
+              }
+            },
+            "logo_2": {
+              "type": "_logo",
+              "settings": {
+                "label": "Nordwind"
+              }
+            },
+            "logo_3": {
+              "type": "_logo",
+              "settings": {
+                "label": "Atlas & Co"
+              }
+            },
+            "logo_4": {
+              "type": "_logo",
+              "settings": {
+                "label": "Verve"
+              }
+            },
+            "logo_5": {
+              "type": "_logo",
+              "settings": {
+                "label": "Hafen 12"
+              }
+            },
+            "logo_6": {
+              "type": "_logo",
+              "settings": {
+                "label": "Mono"
+              }
+            }
+          },
+          "block_order": [
+            "logo_1",
+            "logo_2",
+            "logo_3",
+            "logo_4",
+            "logo_5",
+            "logo_6"
+          ]
+        },
+        "services": {
+          "type": "services",
+          "settings": {
+            "index": "01",
+            "color_scheme": "scheme-1"
+          },
+          "blocks": {
+            "service_1": {
+              "type": "_service",
+              "settings": {
+                "title": "Brand strategy",
+                "tags": "Positioning, Naming, Messaging"
+              }
+            },
+            "service_2": {
+              "type": "_service",
+              "settings": {
+                "title": "Visual identity",
+                "tags": "Logo, Design system, Guidelines"
+              }
+            },
+            "service_3": {
+              "type": "_service",
+              "settings": {
+                "title": "Web & e-commerce",
+                "tags": "UX/UI, Shopify, Development"
+              }
+            },
+            "service_4": {
+              "type": "_service",
+              "settings": {
+                "title": "Growth & content",
+                "tags": "SEO, Campaigns, Social"
+              }
+            }
+          },
+          "block_order": [
+            "service_1",
+            "service_2",
+            "service_3",
+            "service_4"
+          ]
+        },
+        "marquee": {
+          "type": "marquee",
+          "settings": {
+            "color_scheme": "scheme-3",
+            "size": "medium"
+          }
+        },
+        "portfolio": {
+          "type": "portfolio",
+          "settings": {
+            "index": "02",
+            "source": "manual",
+            "layout": "editorial",
+            "color_scheme": "scheme-1"
+          },
+          "blocks": {
+            "project_1": {
+              "type": "_project",
+              "settings": {
+                "title": "Rebrand for a fintech scale-up",
+                "client": "Nordwind",
+                "tags": "Branding, Web"
+              }
+            },
+            "project_2": {
+              "type": "_project",
+              "settings": {
+                "title": "Shopify store with 2.4x conversion",
+                "client": "Atlas & Co",
+                "tags": "E-Commerce, UX"
+              }
+            },
+            "project_3": {
+              "type": "_project",
+              "settings": {
+                "title": "Campaign platform for a launch",
+                "client": "Verve",
+                "tags": "Content, Campaign"
+              }
+            },
+            "project_4": {
+              "type": "_project",
+              "settings": {
+                "title": "Design system for a SaaS suite",
+                "client": "Mono",
+                "tags": "UI, Design system"
+              }
+            }
+          },
+          "block_order": [
+            "project_1",
+            "project_2",
+            "project_3",
+            "project_4"
+          ]
+        },
+        "stats": {
+          "type": "stats",
+          "settings": {
+            "color_scheme": "scheme-2"
+          },
+          "blocks": {
+            "stat_1": {
+              "type": "_stat",
+              "settings": {
+                "value": "150",
+                "suffix": "+",
+                "label": "Projects shipped"
+              }
+            },
+            "stat_2": {
+              "type": "_stat",
+              "settings": {
+                "value": "12",
+                "suffix": "",
+                "label": "Design awards"
+              }
+            },
+            "stat_3": {
+              "type": "_stat",
+              "settings": {
+                "value": "98",
+                "suffix": "%",
+                "label": "Client retention"
+              }
+            },
+            "stat_4": {
+              "type": "_stat",
+              "settings": {
+                "value": "15",
+                "suffix": "+",
+                "label": "Years of craft"
+              }
+            }
+          },
+          "block_order": [
+            "stat_1",
+            "stat_2",
+            "stat_3",
+            "stat_4"
+          ]
+        },
+        "process": {
+          "type": "process",
+          "settings": {
+            "index": "03",
+            "layout": "vertical",
+            "color_scheme": "scheme-1"
+          },
+          "blocks": {
+            "step_1": {
+              "type": "_process-step",
+              "settings": {
+                "title": "Discovery",
+                "text": "<p>We dig into your business, market and audience. Workshops and research turn assumptions into insight.</p>",
+                "tag": "1–2 weeks"
+              }
+            },
+            "step_2": {
+              "type": "_process-step",
+              "settings": {
+                "title": "Strategy & concept",
+                "text": "<p>Positioning, creative direction and a roadmap everyone signs off on — before any pixels are pushed.</p>",
+                "tag": "2 weeks"
+              }
+            },
+            "step_3": {
+              "type": "_process-step",
+              "settings": {
+                "title": "Design & build",
+                "text": "<p>Iterative sprints with weekly reviews. You see progress every Friday, not just at the end.</p>",
+                "tag": "4–8 weeks"
+              }
+            },
+            "step_4": {
+              "type": "_process-step",
+              "settings": {
+                "title": "Launch & grow",
+                "text": "<p>We ship, measure and optimize. Most clients stay for ongoing growth — that's the best compliment.</p>",
+                "tag": "Ongoing"
+              }
+            }
+          },
+          "block_order": [
+            "step_1",
+            "step_2",
+            "step_3",
+            "step_4"
+          ]
+        },
+        "testimonials": {
+          "type": "testimonials",
+          "settings": {
+            "index": "04",
+            "layout": "scroll",
+            "color_scheme": "scheme-4"
+          },
+          "blocks": {
+            "quote_1": {
+              "type": "_testimonial",
+              "settings": {
+                "quote": "Working with this team felt like having co-founders. They challenged our brief, hit every deadline and the results exceeded our targets.",
+                "author": "Kim Larsen",
+                "role": "CMO, Nordwind"
+              }
+            },
+            "quote_2": {
+              "type": "_testimonial",
+              "settings": {
+                "quote": "The relaunch doubled our conversion rate within three months. Clear process, honest communication, exceptional craft.",
+                "author": "Toni Meier",
+                "role": "Founder, Atlas & Co"
+              }
+            },
+            "quote_3": {
+              "type": "_testimonial",
+              "settings": {
+                "quote": "Working with this team felt like having co-founders. They challenged our brief, hit every deadline and the results exceeded our targets.",
+                "author": "Kim Larsen",
+                "role": "CMO, Nordwind"
+              }
+            }
+          },
+          "block_order": [
+            "quote_1",
+            "quote_2",
+            "quote_3"
+          ]
+        },
+        "insights": {
+          "type": "blog-posts",
+          "settings": {
+            "index": "05",
+            "blog": "news",
+            "color_scheme": "scheme-1"
+          }
+        },
+        "cta": {
+          "type": "cta",
+          "settings": {
+            "index": "06",
+            "color_scheme": "scheme-2"
+          }
+        }
+      },
+      "block_order": [
+        "hero",
+        "logos",
+        "services",
+        "marquee",
+        "portfolio",
+        "stats",
+        "process",
+        "testimonials",
+        "insights",
+        "cta"
+      ],
       "settings": {}
     }
   },

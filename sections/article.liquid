@@ -1,68 +1,287 @@
 {% comment %}
-  This section is used in the article template to render the article page, which
-  displays the full content of the blog post and can optionally include a
-  comments section for customers (not shown in this example).
-
-  https://shopify.dev/docs/storefronts/themes/architecture/templates/article
+  Main article section: editorial blog post layout with meta row,
+  display title, hero image, prose content, share/back links,
+  optional comments and previous/next navigation.
 {% endcomment %}
 
-{% if article.image %}
-  {{ article.image | image_url: width: 1000 | image_tag }}
-{% endif %}
+<article class="main-article color-{{ section.settings.color_scheme.id }}">
+  <header class="main-article__header">
+    <div class="main-article__meta">
+      <time class="meta-value" datetime="{{ article.published_at | date: '%Y-%m-%d' }}">
+        {{- article.published_at | date: format: 'abbreviated_date' -}}
+      </time>
+      {%- if section.settings.show_author and article.author != blank -%}
+        <span class="meta-value">{{ article.author }}</span>
+      {%- endif -%}
+      {%- for tag in article.tags limit: 3 -%}
+        <span class="pill">{{ tag }}</span>
+      {%- endfor -%}
+    </div>
+    <h1 class="main-article__title h1">{{ article.title }}</h1>
+  </header>
 
-<h1>{{ article.title }}</h1>
+  {%- if article.image != blank and section.settings.show_image -%}
+    {%- assign hero_alt = article.image.alt | default: article.title | escape -%}
+    <div class="main-article__hero">
+      {{ article.image | image_url: width: 2600 | image_tag: alt: hero_alt, loading: 'eager', fetchpriority: 'high', sizes: '100vw', widths: '750, 1100, 1500, 2000, 2600' }}
+    </div>
+  {%- endif -%}
 
-{% assign date = article.published_at | time_tag: format: 'date' %}
-<p>{{ 'blog.article_metadata_html' | t: date: date, author: article.author }}</p>
-
-{{ article.content }}
-
-{% if blog.comments_enabled? %}
-  <h2>{{ 'blog.article_comments' | t }}</h2>
-
-  <div id="comments">
-    {% paginate article.comments by 10 %}
-      {% for comment in article.comments %}
-        <div>
-          <p>{{ comment.author }}</p>
-          <p>
-            {{- comment.created_at | time_tag: format: 'date' -}}
-          </p>
-          <p>{{ comment.content }}</p>
-        </div>
-      {% endfor %}
-
-      {{ paginate | default_pagination: anchor: 'comments' }}
-    {% endpaginate %}
+  <div class="main-article__body prose">
+    {{ article.content }}
   </div>
 
-  {% form 'new_comment', article %}
-    <h2>{{ 'blog.comment_form_title' | t }}</h2>
+  <footer class="main-article__footer">
+    <a class="btn btn--link" href="{{ blog.url }}">
+      {% render 'icon', name: 'arrow-left' %}
+      <span>{{ 'blog.back_to_blog' | t: blog: blog.title }}</span>
+    </a>
+  </footer>
 
-    {{ form.errors | default_errors }}
+  {%- if blog.next_article or blog.previous_article -%}
+    <nav class="main-article__nav" aria-label="{{ 'blog.article_nav' | t }}">
+      {%- if blog.previous_article -%}
+        <a class="main-article__nav-link" href="{{ blog.previous_article.url }}" rel="prev">
+          <span class="meta-label">{{ 'blog.previous_article' | t }}</span>
+          <span class="main-article__nav-title h4">{{ blog.previous_article.title }}</span>
+        </a>
+      {%- else -%}
+        <span></span>
+      {%- endif -%}
+      {%- if blog.next_article -%}
+        <a class="main-article__nav-link main-article__nav-link--next" href="{{ blog.next_article.url }}" rel="next">
+          <span class="meta-label">{{ 'blog.next_article' | t }}</span>
+          <span class="main-article__nav-title h4">{{ blog.next_article.title }}</span>
+        </a>
+      {%- endif -%}
+    </nav>
+  {%- endif -%}
 
-    <div>
-      <label for="author">{{ 'blog.comment_form_name' | t }}</label>
-      <input type="text" name="comment[author]" id="author" value="{{ form.author }}" required>
+  {%- if blog.comments_enabled? -%}
+    <div class="main-article__comments" id="comments">
+      {%- if article.comments_count > 0 -%}
+        <h2 class="h3">{{ 'blog.comments_count' | t: count: article.comments_count }}</h2>
+        {%- paginate article.comments by 10 -%}
+          <ul class="main-article__comment-list" role="list">
+            {%- for comment in article.comments -%}
+              <li class="main-article__comment">
+                <p class="main-article__comment-meta meta-value">
+                  {{ comment.author }} &middot;
+                  <time datetime="{{ comment.created_at | date: '%Y-%m-%d' }}">
+                    {{- comment.created_at | date: format: 'abbreviated_date' -}}
+                  </time>
+                </p>
+                <div class="main-article__comment-body">{{ comment.content }}</div>
+              </li>
+            {%- endfor -%}
+          </ul>
+          {%- if paginate.pages > 1 -%}
+            <nav class="pagination" aria-label="{{ 'general.pagination.label' | t }}">
+              {{- paginate | default_pagination -}}
+            </nav>
+          {%- endif -%}
+        {%- endpaginate -%}
+      {%- endif -%}
+
+      {%- form 'new_comment', article, class: 'main-article__comment-form' -%}
+        <h2 class="h4">{{ 'blog.comment_form_title' | t }}</h2>
+
+        {%- if form.posted_successfully? -%}
+          <p class="form__message" role="status" tabindex="-1" autofocus>
+            {%- if blog.moderated? -%}
+              {{ 'blog.comment_moderated' | t }}
+            {%- else -%}
+              {{ 'blog.comment_success' | t }}
+            {%- endif -%}
+          </p>
+        {%- elsif form.errors -%}
+          <div class="form__message" role="alert" tabindex="-1" autofocus>
+            <p>{{ 'contact.form.error_heading' | t }}</p>
+            <ul>
+              {%- for field in form.errors -%}
+                <li>{{ form.errors.translated_fields[field] | capitalize }} {{ form.errors.messages[field] }}</li>
+              {%- endfor -%}
+            </ul>
+          </div>
+        {%- endif -%}
+
+        <div class="main-article__comment-row">
+          <div class="field">
+            <label class="field__label" for="CommentAuthor-{{ section.id }}">{{ 'blog.comment_form_name' | t }}</label>
+            <input class="field__input" type="text" id="CommentAuthor-{{ section.id }}" name="comment[author]" value="{{ form.author }}" autocomplete="name" required>
+          </div>
+          <div class="field">
+            <label class="field__label" for="CommentEmail-{{ section.id }}">{{ 'blog.comment_form_email' | t }}</label>
+            <input class="field__input" type="email" id="CommentEmail-{{ section.id }}" name="comment[email]" value="{{ form.email }}" autocomplete="email" required>
+          </div>
+        </div>
+        <div class="field">
+          <label class="field__label" for="CommentBody-{{ section.id }}">{{ 'blog.comment_form_body' | t }}</label>
+          <textarea class="field__input" id="CommentBody-{{ section.id }}" name="comment[body]" rows="5" required>{{ form.body }}</textarea>
+        </div>
+        <button type="submit" class="btn btn--primary">
+          <span>{{ 'blog.comment_form_submit' | t }}</span>
+        </button>
+      {%- endform -%}
     </div>
+  {%- endif -%}
+</article>
 
-    <div>
-      <label for="email">{{ 'blog.comment_form_email' | t }}</label>
-      <input type="email" name="comment[email]" id="email" value="{{ form.email }}" required>
-    </div>
+{% stylesheet %}
+  .main-article {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: var(--content-grid);
+    padding-top: clamp(4rem, 6vw, 8rem);
+    padding-bottom: clamp(4rem, 8vw, 9.6rem);
+    row-gap: clamp(2.4rem, 4vw, 4.8rem);
+  }
 
-    <div>
-      <label for="body">{{ 'blog.comment_form_body' | t }}</label>
-      <textarea name="comment[body]" id="body" required>{{ form.body }}</textarea>
-    </div>
+  .main-article > * {
+    grid-column: 2;
+  }
 
-    <input type="submit" value="{{ 'blog.comment_form_submit' | t }}">
-  {% endform %}
-{% endif %}
+  .main-article__header {
+    display: flex;
+    flex-direction: column;
+    gap: 1.6rem;
+    max-width: 90rem;
+  }
+
+  .main-article__meta {
+    display: flex;
+    align-items: center;
+    gap: 1.2rem;
+    flex-wrap: wrap;
+  }
+
+  .main-article__hero {
+    grid-column: 1 / -1;
+    max-height: 72svh;
+    overflow: hidden;
+  }
+
+  .main-article__hero img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .main-article__body {
+    margin: 0 auto;
+    width: 100%;
+    max-width: 78rem;
+    line-height: 1.7;
+  }
+
+  .main-article__footer {
+    max-width: 78rem;
+    margin: 0 auto;
+    width: 100%;
+  }
+
+  .main-article__nav {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.6rem;
+    border-top: 0.1rem solid rgba(var(--color-foreground), 0.18);
+    padding-top: 2.4rem;
+  }
+
+  .main-article__nav-link {
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+    text-decoration: none;
+    color: rgb(var(--color-foreground));
+  }
+
+  .main-article__nav-link--next {
+    text-align: right;
+    margin-left: auto;
+  }
+
+  .main-article__nav-link:hover .main-article__nav-title {
+    text-decoration: underline;
+    text-underline-offset: 0.4rem;
+  }
+
+  .main-article__comments {
+    max-width: 78rem;
+    margin: 0 auto;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 2.4rem;
+  }
+
+  .main-article__comment-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 1.6rem;
+  }
+
+  .main-article__comment {
+    border: 0.1rem solid rgba(var(--color-foreground), 0.18);
+    padding: 1.6rem 2rem;
+    border-radius: var(--style-border-radius-cards);
+  }
+
+  .main-article__comment-meta {
+    margin: 0 0 0.8rem;
+    opacity: 0.6;
+  }
+
+  .main-article__comment-form {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+    border-top: 0.1rem solid rgba(var(--color-foreground), 0.18);
+    padding-top: 2.4rem;
+  }
+
+  .main-article__comment-form .btn {
+    align-self: flex-start;
+  }
+
+  .main-article__comment-row {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 2rem;
+  }
+
+  @media screen and (max-width: 599px) {
+    .main-article__comment-row {
+      grid-template-columns: 1fr;
+    }
+  }
+{% endstylesheet %}
 
 {% schema %}
 {
   "name": "t:general.article",
-  "settings": []
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "show_image",
+      "label": "t:labels.show_image",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_author",
+      "label": "t:labels.show_author",
+      "default": true
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "t:labels.color_scheme",
+      "default": "scheme-1"
+    }
+  ]
 }
 {% endschema %}

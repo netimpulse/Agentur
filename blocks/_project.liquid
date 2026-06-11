@@ -1,0 +1,55 @@
+{% doc %}
+  Single manually maintained project card inside the portfolio block.
+{% enddoc %}
+
+<div class="block-portfolio__item reveal" role="listitem" {{ block.shopify_attributes }}>
+  {% render 'case-card',
+    title: block.settings.title,
+    url: block.settings.link,
+    image: block.settings.image,
+    client: block.settings.client,
+    tags_string: block.settings.tags,
+    meta: block.settings.meta
+  %}
+</div>
+
+{% schema %}
+{
+  "name": "t:blocks.project",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "t:labels.image"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "t:labels.title",
+      "default": "t:defaults.project_1_title"
+    },
+    {
+      "type": "text",
+      "id": "client",
+      "label": "t:labels.client"
+    },
+    {
+      "type": "text",
+      "id": "tags",
+      "label": "t:labels.tags",
+      "info": "t:info.tags_comma"
+    },
+    {
+      "type": "text",
+      "id": "meta",
+      "label": "t:labels.meta_text",
+      "info": "t:info.meta_text"
+    },
+    {
+      "type": "url",
+      "id": "link",
+      "label": "t:labels.link"
+    }
+  ]
+}
+{% endschema %}
